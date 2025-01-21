@@ -55,7 +55,7 @@ int main(void)
         isValid = true;
     } else
     {
-        printf("INVALID");
+        printf("INVALID\n");
     }
 
     // check the type of card
