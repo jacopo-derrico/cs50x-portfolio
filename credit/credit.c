@@ -63,7 +63,7 @@ int main(void)
     } else if(isValid && (cardNumber / 10000000000000) % 100 == 34)
     {
         printf("AMEX\n");
-    } else if(isValid && (cardNumber / 100000000000000) % 100 == 51) // ---------MASTERCARD
+    } else if(isValid && (cardNumber / 1000000000000) % 100 == 51) // ---------MASTERCARD
     {
         printf("MASTERCARD\n");
     } else if(isValid && (cardNumber / 100000000000000) % 100 == 52)
