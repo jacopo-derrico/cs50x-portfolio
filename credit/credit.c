@@ -53,9 +53,6 @@ int main(void)
     if(checkSum % 10 == 0)
     {
         isValid = true;
-    } else
-    {
-        printf("INVALID\n");
     }
 
     // check the type of card
@@ -88,6 +85,9 @@ int main(void)
     } else if(isValid && (cardNumber / 100000000000000) % 100 == 55)
     {
         printf("MASTERCARD\n");
+    } else
+    {
+        printf("INVALID\n");
     }
 
     //VISA
@@ -97,6 +97,9 @@ int main(void)
     } else if(isValid && cardNumber  % 100000000000000000 == 4)
     {
         printf("VISA\n");
+    } else
+    {
+        printf("INVALID\n");
     }
 
 }
