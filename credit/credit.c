@@ -57,13 +57,13 @@ int main(void)
 
     // check the type of card
 
-    if(isValid && (cardNumber / 10000000000000) % 100 == 37) //AMEX
+    if(isValid && (cardNumber / 10000000000000) % 100 == 37) // -----------------AMEX
     {
         printf("AMEX\n");
     } else if(isValid && (cardNumber / 10000000000000) % 100 == 34)
     {
         printf("AMEX\n");
-    } else if(isValid && (cardNumber / 100000000000000) % 100 == 51) // MASTERCARD
+    } else if(isValid && (cardNumber / 100000000000000) % 100 == 51) // ---------MASTERCARD
     {
         printf("MASTERCARD\n");
     } else if(isValid && (cardNumber / 100000000000000) % 100 == 52)
@@ -78,13 +78,13 @@ int main(void)
     } else if(isValid && (cardNumber / 100000000000000) % 100 == 55)
     {
         printf("MASTERCARD\n");
-    } else if(isValid && cardNumber % 100000000000000 == 4) //VISA
+    } else if(isValid && cardNumber % 100000000000000 == 4) // ------------------VISA
     {
         printf("VISA\n");
     } else if(isValid && cardNumber  % 100000000000000000 == 4)
     {
         printf("VISA\n");
-    } else
+    } else // -------------------------------------------------------------------INVALID
     {
         printf("INVALID\n");
     }
