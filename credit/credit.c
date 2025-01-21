@@ -67,6 +67,9 @@ int main(void)
     } else if(isValid && (cardNumber / 10000000000000) % 100 == 34)
     {
         printf("AMEX\n");
+    } else
+    {
+        printf("INVALID\n");
     }
 
     // MASTERCARD
