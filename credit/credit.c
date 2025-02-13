@@ -9,7 +9,7 @@ int main(void)
     // check sum:
     // duplicate number
     long firstStep = cardNumber;
-    int checkSum;
+    int checkSum = 0;
     long divider = 10;
 
     // divide by 10 and again get the remain of 10 with % -> until finished
@@ -22,7 +22,7 @@ int main(void)
         if((checkNumber * 2) > 10)
         {
             // sum to firstStum
-            checkSum = checkSum + (checkNumber * 2 % 10) + checkNumber * 2 /10;
+            checkSum = checkSum + (checkNumber * 2 / 10) + checkNumber * 2 / 10;
 
         } else
         {
@@ -53,40 +53,48 @@ int main(void)
     if(checkSum % 10 == 0)
     {
         isValid = true;
-    }
-
-    // check the type of card
-
-    if(isValid && (cardNumber / 10000000000000) % 100 == 37) // -----------------AMEX
-    {
-        printf("AMEX\n");
-    } else if(isValid && (cardNumber / 10000000000000) % 100 == 34)
-    {
-        printf("AMEX\n");
-    } else if(isValid && (cardNumber / 100000000000000) % 100 == 51) // ---------MASTERCARD
-    {
-        printf("MASTERCARD\n");
-    } else if(isValid && (cardNumber / 100000000000000) % 100 == 52)
-    {
-        printf("MASTERCARD\n");
-    } else if(isValid && (cardNumber / 100000000000000) % 100 == 53)
-    {
-        printf("MASTERCARD\n");
-    } else if(isValid && (cardNumber / 100000000000000) % 100 == 54)
-    {
-        printf("MASTERCARD\n");
-    } else if(isValid && (cardNumber / 100000000000000) % 100 == 55)
-    {
-        printf("MASTERCARD\n");
-    } else if(isValid && cardNumber % 100000000000000 == 4) // ------------------VISA
-    {
-        printf("VISA\n");
-    } else if(isValid && cardNumber  % 100000000000000000 == 4)
-    {
-        printf("VISA\n");
+        printf("valid\n");
     } else // -------------------------------------------------------------------INVALID
     {
         printf("INVALID\n");
+    }
+
+    // check the type of card
+    bool isVisa = false;
+    bool isAmex = false;
+    bool isMaster = false;
+
+    // ------------------AMEX length check
+    if(cardNumber >= 10000000000000 && cardNumber <= 100000000000000)
+    {
+        isAmex = true;
+    }
+
+    // ------------------VISA length check
+    if(cardNumber >= 1000000000000 && cardNumber <= 10000000000000)
+    {
+        isVisa = true;
+    }
+    if(cardNumber >= 1000000000000000 && cardNumber <= 10000000000000000)
+    {
+        isVisa = true;
+    }
+
+    // ------------------MASTERCARD length check
+    if(cardNumber >= 1000000000000000 && cardNumber <= 10000000000000000)
+    {
+        isMaster = true;
+    }
+
+    if(isValid && isAmex && (cardNumber / 1000000000000 == 37 || cardNumber / 1000000000000 == 34) ) // -----------------AMEX
+    {
+        printf("AMEX\n");
+    } else if(isValid && isMaster && (cardNumber / 100000000000000 == 51 || cardNumber / 100000000000000 == 52 || cardNumber / 100000000000000 == 53 || cardNumber / 100000000000000 == 54 || cardNumber / 100000000000000 == 55) ) // ---------MASTERCARD
+    {
+        printf("MASTERCARD\n");
+    } else if(isValid && isVisa && (cardNumber / 1000000000000 == 4 || cardNumber  / 1000000000000000 == 4) ) // ------------------VISA
+    {
+        printf("VISA\n");
     }
 
 }
