@@ -9,6 +9,10 @@ int main(void) {
     float side3 = get_float("Side 3 : ");
 
     isTriangle(side1, side2, side3);
+
+    if (isTriangle() = true) {
+        printf("true");
+    }
 }
 
 int isTriangle(float a, float b, float c) {
