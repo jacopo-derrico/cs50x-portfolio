@@ -13,12 +13,12 @@ int main(void) {
 
 int isTriangle(float a, float b, float c) {
     if (a + b > c) {
-        printf("is a triangle!\n");
+        return true;
     } else if (b + c > a) {
-        printf("is a triangle!\n");
+        return true;
     } else if (c + a > b) {
-        printf("is a triangle!\n");
+        return true;
     } else {
-        printf("that is not a triangle!\n");
+        return false;
     }
 }
