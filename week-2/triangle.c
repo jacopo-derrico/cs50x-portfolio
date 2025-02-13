@@ -2,5 +2,19 @@
 #include <stdio.h>
 
 int main(void) {
-    
+    float side1 = get_float("Side 1 : ");
+    float side2 = get_float("Side 2 : ");
+    float side3 = get_float("Side 3 : ");
+
+    int isTriangle(void) {
+        if (side1 + side2 > side3) {
+            printf("is a triangle!\n");
+        } else if (side2 + side3 > side1) {
+            printf("is a triangle!\n");
+        } else if (side3 + side1 > side2) {
+            printf("is a triangle!\n");
+        } else {
+            printf("that is not a triangle!\n");
+        }
+    }
 }
