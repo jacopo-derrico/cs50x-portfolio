@@ -10,18 +10,26 @@ int main(int argc, string argv[])
     // retrieve argument from terminal
     // cycle through it to check if it is a number
     // use it as key
-    // int key = atoi(argv[1]);
     string arg = argv[1];
 
-    for (i = 0, a = strlen(arg);  )
+    for (int i = 0, a = strlen(arg); i < a; i++ )
+    {
+        if(isalpha(arg[i]) || ispunct(arg[i]))
+        {
+            printf("Usage: insert positive key cipher \n");
+            return 1;
+        }
+    }
+    int key = atoi(arg);
 
-    if (isalpha(argv[1]) || argv[1] < 1)
+    if (key <= 0)
     {
         printf("Usage: insert positive key cipher \n");
         return 1;
     }
+
     // ask for plaintext
     string plaint = get_string("plaintext: ");
     // print ciphertext
-    printf("key = %i", key);
+    printf("key = %i \n", key);
 }
