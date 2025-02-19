@@ -36,7 +36,7 @@ int main(int argc, string argv[])
 
     // loop a letter - check if upper or lower -
     char char1 = plaint[0];
-    char expchar;
+    char expchar = 0;
     if (isupper(char1))
     {
         char1 = (char1 - 65 + key) % 26;
