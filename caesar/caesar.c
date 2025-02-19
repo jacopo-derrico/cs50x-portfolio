@@ -5,6 +5,8 @@
 #include <string.h>
 #include <stdlib.h>
 
+int rotX(char)
+
 int main(int argc, string argv[])
 {
     // retrieve argument from terminal
@@ -45,4 +47,13 @@ int main(int argc, string argv[])
     // print ciphertext
     printf("key = %i \n", key);
     printf("cipher = %c \n", expchar);
+}
+
+char rotX(char c, int k)
+{
+    if (isupper(c))
+    {
+        c = (c - 65 + k) % 26;
+        return c + 65;
+    }
 }
