@@ -12,6 +12,8 @@ int main(int argc, string argv[])
     // use it as key
     // int key = atoi(argv[1]);
 
+    for (i = 0; )
+
     if (isalpha(argv[1]) || argv[1] < 1)
     {
         printf("Usage: insert positive key cipher \n");
