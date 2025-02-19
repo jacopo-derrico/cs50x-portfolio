@@ -39,7 +39,7 @@ int main(int argc, string argv[])
     if (isupper(char1))
     {
         char1 = char1-65+key;
-        if (char1 > 26)
+        for (int i = 0; char1 > 26; i++)
         {
             
         }
