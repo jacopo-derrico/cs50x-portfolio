@@ -8,9 +8,9 @@
 int main(int argc, string argv[])
 {
     // retrieve argument from terminal
-    // cycle through it to check if it is a number
-    // use it as key
     string arg = argv[1];
+
+    // cycle through it to check if it is a number
 
     for (int i = 0, a = strlen(arg); i < a; i++ )
     {
@@ -20,8 +20,11 @@ int main(int argc, string argv[])
             return 1;
         }
     }
+
+    // use it as key and convert to integer
     int key = atoi(arg);
 
+    // check positivity
     if (key <= 0)
     {
         printf("Usage: insert positive key cipher \n");
@@ -30,6 +33,8 @@ int main(int argc, string argv[])
 
     // ask for plaintext
     string plaint = get_string("plaintext: ");
+
+    // 
     // print ciphertext
     printf("key = %i \n", key);
 }
