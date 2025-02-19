@@ -43,7 +43,7 @@ int main(int argc, string argv[])
     }
     // print ciphertext
     printf("key = %i \n", key);
-    printf("cipher = %c \n", expchar);
+    printf("cipher = %s \n", plaint);
 }
 
 char rotX(char c, int k)
