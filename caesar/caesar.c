@@ -36,8 +36,9 @@ int main(int argc, string argv[])
 
     // loop a letter - check if upper or lower -
     char char1 = plaint[0];
-    for (int i = 0; i < key; i++)
+    if (isupper(char1))
     {
+        char1-65;
         
     }
     // print ciphertext
