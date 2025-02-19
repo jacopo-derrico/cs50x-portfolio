@@ -11,8 +11,9 @@ int main(int argc, string argv[])
     // cycle through it to check if it is a number
     // use it as key
     // int key = atoi(argv[1]);
+    string arg = argv[1];
 
-    for (i = 0; )
+    for (i = 0, a = strlen(arg);  )
 
     if (isalpha(argv[1]) || argv[1] < 1)
     {
