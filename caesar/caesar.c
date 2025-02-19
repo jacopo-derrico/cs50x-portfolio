@@ -46,7 +46,7 @@ int main(int argc, string argv[])
     printf("cipher = %s \n", plaint);
 }
 
-char rotX(c, k)
+char rotX(char c, int k)
 {
     if (isupper(c))
     {
@@ -58,4 +58,5 @@ char rotX(c, k)
         c = (c - 97 + k) % 26;
         return c + 97;
     }
+    return
 }
