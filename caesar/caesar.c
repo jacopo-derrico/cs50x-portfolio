@@ -39,7 +39,7 @@ int main(int argc, string argv[])
     // loop a letter - check if upper or lower -
     for (int i = 0, pt = strlen(plaint); i < pt; i++)
     {
-        
+        plaint[i] = rotX(plaint[i], key);
     }
     // print ciphertext
     printf("key = %i \n", key);
