@@ -38,8 +38,11 @@ int main(int argc, string argv[])
     char char1 = plaint[0];
     if (isupper(char1))
     {
-        char1-65;
-        
+        char1 = char1-65+key;
+        if (char1 > 26)
+        {
+            
+        }
     }
     // print ciphertext
     printf("key = %i \n", key);
