@@ -39,13 +39,7 @@ int main(int argc, string argv[])
     char expchar;
     if (isupper(char1))
     {
-        char1 = char1-65+key;
-        int times = 0;
-        for (int i = 0; char1 > 26; i++)
-        {
-            times++;
-            char1 = char1 - 26;
-        }
+        char1 = (char1 - 65 + key) % 26;
         expchar = char1 + 65;
     }
     // print ciphertext
