@@ -45,6 +45,7 @@ int main(int argc, string argv[])
             times++;
             char1 = char1 - 26;
         }
+        
     }
     // print ciphertext
     printf("key = %i \n", key);
