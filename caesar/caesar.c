@@ -37,7 +37,10 @@ int main(int argc, string argv[])
     string plaint = get_string("plaintext: ");
 
     // loop a letter - check if upper or lower -
-    for (int i = 0, )
+    for (int i = 0, pt = strlen(plaint); i < pt; i++)
+    {
+        
+    }
     // print ciphertext
     printf("key = %i \n", key);
     printf("cipher = %c \n", expchar);
