@@ -36,6 +36,7 @@ int main(int argc, string argv[])
 
     // loop a letter - check if upper or lower -
     char char1 = plaint[0];
+    char expchar;
     if (isupper(char1))
     {
         char1 = char1-65+key;
@@ -45,8 +46,9 @@ int main(int argc, string argv[])
             times++;
             char1 = char1 - 26;
         }
-        
+        expchar = char1 + 65;
     }
     // print ciphertext
     printf("key = %i \n", key);
+    printf("cipher = %c \n", expchar);
 }
