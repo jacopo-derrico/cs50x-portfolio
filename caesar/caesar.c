@@ -5,7 +5,7 @@
 #include <string.h>
 #include <stdlib.h>
 
-int rotX(char)
+char rotX(char c, int k);
 
 int main(int argc, string argv[])
 {
@@ -37,13 +37,7 @@ int main(int argc, string argv[])
     string plaint = get_string("plaintext: ");
 
     // loop a letter - check if upper or lower -
-    char char1 = plaint[0];
-    char expchar = 0;
-    if (isupper(char1))
-    {
-        char1 = (char1 - 65 + key) % 26;
-        expchar = char1 + 65;
-    }
+    for (int i = 0, )
     // print ciphertext
     printf("key = %i \n", key);
     printf("cipher = %c \n", expchar);
@@ -55,5 +49,10 @@ char rotX(char c, int k)
     {
         c = (c - 65 + k) % 26;
         return c + 65;
+    }
+    else if (islower(c))
+    {
+        c = (c - 97 + k) % 26;
+        return c + 97;
     }
 }
