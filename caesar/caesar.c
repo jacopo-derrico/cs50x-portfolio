@@ -2,29 +2,38 @@
 #include <ctype.h>
 #include <math.h>
 #include <stdio.h>
-#include <string.h>
 #include <stdlib.h>
+#include <string.h>
 
 char rotX(char c, int k);
 
 int main(int argc, string argv[])
 {
-    // retrieve argument from terminal
-    string arg = argv[1];
-
-    // cycle through it to check if it is a number
-
-    for (int i = 0, a = strlen(arg); i < a; i++ )
+    // declaration of useful variables
+    string arg;
+    int key = 0;
+    
+    // check if there is an input
+    if (argc == 2)
     {
-        if(isalpha(arg[i]) || ispunct(arg[i]))
+        // retrieve argument from terminal
+        arg = argv[1];
+        // cycle through it to check if it is a number
+        for (int i = 0, a = strlen(arg); i < a; i++)
         {
-            printf("Usage: insert positive key cipher \n");
-            return 1;
+            if (isalpha(arg[i]) || ispunct(arg[i]))
+            {
+                printf("Usage: insert positive key cipher \n");
+                return 1;
+            }
         }
+        // use it as key and convert to integer
+        key = atoi(arg);
     }
-
-    // use it as key and convert to integer
-    int key = atoi(arg);
+    else
+    {
+        printf("Usage: insert positive key cipher \n");
+    }
 
     // check positivity
     if (key <= 0)
@@ -42,10 +51,11 @@ int main(int argc, string argv[])
         plaint[i] = rotX(plaint[i], key);
     }
     // print ciphertext
-    printf("key = %i \n", key);
-    printf("cipher = %s \n", plaint);
+    // printf("key = %i \n", key);
+    printf("ciphertext: %s\n", plaint);
 }
 
+// function to rotate character
 char rotX(char c, int k)
 {
     if (isupper(c))
@@ -58,5 +68,5 @@ char rotX(char c, int k)
         c = (c - 97 + k) % 26;
         return c + 97;
     }
-    return
+    return c;
 }
