@@ -1,0 +1,11 @@
+sort1 uses: Bubble sort
+
+How do you know?: in the sorted list it performs way better then the random one, meaning the omega is smaller the 'O'
+
+sort2 uses: Merge sort
+
+How do you know?: it performs very fast comparing to the others, at o.14s on random list, meaning it has a runtime of NlogN
+
+sort3 uses: Selection sort
+
+How do you know?: it performs slower then the others but is consistent between sorted and random lists, meaning it probably has a runtime of Nˆ2
