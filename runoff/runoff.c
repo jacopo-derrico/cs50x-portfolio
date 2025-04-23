@@ -140,7 +140,11 @@ bool vote(int voter, int rank, string name)
 // Tabulate votes for non-eliminated candidates
 void tabulate(void)
 {
-    // TODO
+    for (int i = 0; i < voter_count; i++)
+    {
+        // loop through candidates and add the vote of the preference, if elimnated add second preference
+        preferences[i][0]
+    }
     return;
 }
 
