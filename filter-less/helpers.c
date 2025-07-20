@@ -2,6 +2,8 @@
 #include <stdio.h>
 #include <math.h>
 
+int capSepia(int value);
+
 // Convert image to grayscale
 void grayscale(int height, int width, RGBTRIPLE image[height][width])
 {
