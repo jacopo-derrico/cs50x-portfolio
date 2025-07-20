@@ -34,9 +34,9 @@ void sepia(int height, int width, RGBTRIPLE image[height][width])
             int sepiaBlue = (0.272 * image[i][j].rgbtRed) + (0.534 * image[i][j].rgbtGreen) + (0.131 * image[i][j].rgbtBlue);
 
 
-            round(image[i][j].rgbtRed = sepiaRed);
-            round(image[i][j].rgbtGreen = sepiaGreen);
-            round(image[i][j].rgbtBlue = sepiaBlue);
+            capSepia( round(image[i][j].rgbtRed = sepiaRed) );
+            capSepia( round(image[i][j].rgbtGreen = sepiaGreen) );
+            capSepia( round(image[i][j].rgbtBlue = sepiaBlue) );
         }
     }
     return;
@@ -55,4 +55,10 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
 }
 
 
-int 
+int capSepia(float value)
+{
+    if(value >255)
+    {
+        return value = 255;
+    }
+}
