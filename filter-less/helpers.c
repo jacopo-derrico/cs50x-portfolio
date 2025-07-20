@@ -23,7 +23,7 @@ void grayscale(int height, int width, RGBTRIPLE image[height][width])
 // Convert image to sepia
 void sepia(int height, int width, RGBTRIPLE image[height][width])
 {
-    // use sepia formula for each color
+    // use sepia formula for each color, round it and cap to 255
     return;
 }
 
