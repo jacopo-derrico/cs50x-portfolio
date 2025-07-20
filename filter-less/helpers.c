@@ -13,9 +13,9 @@ void grayscale(int height, int width, RGBTRIPLE image[height][width])
         for (int j = 0; j < width; j++)
         {
             int average = (image[i][j].rgbtBlue + image[i][j].rgbtGreen + image[i][j].rgbtRed) / 3;
-            round(image[i][j].rgbtBlue = average);
-            round(image[i][j].rgbtGreen = average);
-            round(image[i][j].rgbtRed = average);
+            image[i][j].rgbtBlue = round(average);
+            image[i][j].rgbtGreen = round(average);
+            image[i][j].rgbtRed = round(average);
         }
     }
     return;
@@ -34,9 +34,9 @@ void sepia(int height, int width, RGBTRIPLE image[height][width])
             int sepiaBlue = (0.272 * image[i][j].rgbtRed) + (0.534 * image[i][j].rgbtGreen) + (0.131 * image[i][j].rgbtBlue);
 
 
-            capSepia( round(image[i][j].rgbtRed = sepiaRed) );
-            capSepia( round(image[i][j].rgbtGreen = sepiaGreen) );
-            capSepia( round(image[i][j].rgbtBlue = sepiaBlue) );
+            image[i][j].rgbtRed = capSepia( round(sepiaRed) );
+            image[i][j].rgbtGreen = capSepia( round(sepiaGreen) );
+            image[i][j].rgbtBlue = capSepia( round(sepiaBlue) );
         }
     }
     return;
@@ -55,7 +55,7 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
 }
 
 
-int capSepia(float value)
+int capSepia(int value)
 {
     if(value >255)
     {
