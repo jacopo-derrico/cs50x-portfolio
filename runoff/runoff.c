@@ -1,5 +1,6 @@
 #include <cs50.h>
 #include <stdio.h>
+#include <string.h>
 
 // Max voters and candidates
 #define MAX_VOTERS 100
@@ -143,7 +144,15 @@ void tabulate(void)
     for (int i = 0; i < voter_count; i++)
     {
         // loop through candidates and add the vote of the preference, if elimnated add second preference
-        preferences[i][0]
+        for (int j = 0; j < candidate_count; j++)
+        {
+            if(candidates[preferences[i][j]].eliminated == false)
+            {
+                candidates[preferences[i][j]].votes++;
+
+                break;
+            }
+        }
     }
     return;
 }
@@ -151,27 +160,72 @@ void tabulate(void)
 // Print the winner of the election, if there is one
 bool print_winner(void)
 {
-    // TODO
-    return false;
+    int higher_vote = 0;
+    string winner = "no";
+    bool is_winner = false;
+    int quorum = (voter_count / 2);
+
+    for (int i=0; i < candidate_count; i++)
+    {
+        printf("votes %i\n", candidates[i].votes);
+        if(candidates[i].votes > higher_vote && candidates[i].votes > quorum)
+        {
+            is_winner = true;
+            higher_vote = candidates[i].votes;
+            winner = candidates[i].name;
+        }
+    }
+    if (is_winner) {
+        printf("%s\n", winner);
+        return true;
+    } else {
+        return false;
+    }
 }
+
 
 // Return the minimum number of votes any remaining candidate has
 int find_min(void)
 {
-    // TODO
-    return 0;
+    // take MAX_VOTERS as starting reference number of votes
+    int min_vote = MAX_VOTERS;
+
+    for (int i=0; i < candidate_count; i++)
+    {
+        // check only candidates not eliminated yet
+        if (candidates[i].votes < min_vote && candidates[i].eliminated == false)
+        {
+            min_vote = candidates[i].votes;
+        }
+    }
+
+    return min_vote;
 }
 
 // Return true if the election is tied between all candidates, false otherwise
 bool is_tie(int min)
 {
-    // TODO
-    return false;
+    for (int i=0; i < candidate_count; i++)
+    {
+        // if candidates have same vote as min and are not eliminated
+        if (candidates[i].votes != min && candidates[i].eliminated == false)
+        {
+            return false;
+        }
+    }
+    return true;
 }
 
 // Eliminate the candidate (or candidates) in last place
 void eliminate(int min)
 {
-    // TODO
+    for (int i=0; i < candidate_count; i++)
+    {
+        // if votes are same as min then turn eliminated to true
+        if (candidates[i].votes == min)
+        {
+            candidates[i].eliminated = true;
+        }
+    }
     return;
 }
