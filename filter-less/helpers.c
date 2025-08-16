@@ -56,11 +56,12 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
     return;
 }
 
-
+// cap color integer to 255 if exceed
 int capSepia(int value)
 {
     if(value >255)
     {
         return value = 255;
     }
+    return value;
 }
