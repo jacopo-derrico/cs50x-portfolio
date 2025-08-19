@@ -47,6 +47,8 @@ void sepia(int height, int width, RGBTRIPLE image[height][width])
 // Reflect image horizontally
 void reflect(int height, int width, RGBTRIPLE image[height][width])
 {
+    // loop pixels
+    // use image width to determine position on corresponding 
     return;
 }
 
