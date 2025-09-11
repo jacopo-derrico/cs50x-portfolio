@@ -114,7 +114,8 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
         {
             // take 8 pixel around this - for each retrieve R then G then B - multiply for matrix and sum all
             // create new  value for the pixel with sqrt(Gx^2 + Gy^2)
-            
+
+            int pxSumR =  0;
             // loop again to check pixels around the target
             for (int k = i-1; k <= i+1; k++)
             {
