@@ -134,17 +134,17 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
                     if(k >= 0 <= width && l >= 0 <= height)
                     {
                         // FIRST VERTICAL LINE multiply colors for correct matrix and add them to summ variable
-                        if(k = i-1 && l = j-1)
+                        if(k == i-1 && l == j-1)
                         {
                             GxR += copy[k][l].rgbtRed * (-1);
                             GxG += copy[k][l].rgbtGreen * (-1);
                             GxB += copy[k][l].rgbtBlue * (-1);
-                        } else if(k = i-1 && l = j)
+                        } else if(k == i-1 && l == j)
                         {
                             GxR += copy[k][l].rgbtRed * (-2);
                             GxG += copy[k][l].rgbtGreen * (-2);
                             GxB += copy[k][l].rgbtBlue * (-2);
-                        } else if(k = i-1 && l = j+1)
+                        } else if(k == i-1 && l == j+1)
                         {
                             GxR += copy[k][l].rgbtRed * (-1);
                             GxG += copy[k][l].rgbtGreen * (-1);
@@ -152,7 +152,7 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
                         }
 
                         // SECOND VERTICAL LINE multiply colors for correct matrix and add them to summ variable
-                        if(k = i)
+                        if(k == i)
                         {
                             GxR += copy[k][l].rgbtRed * (0);
                             GxG += copy[k][l].rgbtGreen * (0);
@@ -168,17 +168,17 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
                         }
 
                         // THIRD VERTICAL LINE multiply colors for correct matrix and add them to summ variable
-                        if(k = i+1 && l = j-1)
+                        if(k == i+1 && l == j-1)
                         {
                             GxR += copy[k][l].rgbtRed * 1;
                             GxG += copy[k][l].rgbtGreen * 1;
                             GxB += copy[k][l].rgbtBlue * 1;
-                        } else if(k = i+1 && l = j)
+                        } else if(k == i+1 && l == j)
                         {
                             GxR += copy[k][l].rgbtRed * 2;
                             GxG += copy[k][l].rgbtGreen * 2;
                             GxB += copy[k][l].rgbtBlue * 2;
-                        } else if(k = i+1 && l = j+1)
+                        } else if(k == i+1 && l == j+1)
                         {
                             GxR += copy[k][l].rgbtRed * 1;
                             GxG += copy[k][l].rgbtGreen * 1;
@@ -198,17 +198,17 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
                     if(k >= 0 <= width && l >= 0 <= height)
                     {
                         // FIRST HORIZONTAL LINE multiply colors for correct matrix and add them to summ variable
-                        if(k = i-1 && l = j-1)
+                        if(k == i-1 && l == j-1)
                         {
                             GyR += copy[k][l].rgbtRed * (-1);
                             GyG += copy[k][l].rgbtGreen * (-1);
                             GyB += copy[k][l].rgbtBlue * (-1);
-                        } else if(k = i && l = j-1)
+                        } else if(k == i && l == j-1)
                         {
                             GyR += copy[k][l].rgbtRed * (-2);
                             GyG += copy[k][l].rgbtGreen * (-2);
                             GyB += copy[k][l].rgbtBlue * (-2);
-                        } else if(k = i+1 && l = j-1)
+                        } else if(k == i+1 && l == j-1)
                         {
                             GyR += copy[k][l].rgbtRed * (-1);
                             GyG += copy[k][l].rgbtGreen * (-1);
@@ -216,7 +216,7 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
                         }
 
                         // SECOND HORIZONTAL LINE multiply colors for correct matrix and add them to summ variable
-                        if(l = j)
+                        if(l == j)
                         {
                             GyR += copy[k][l].rgbtRed * (0);
                             GyG += copy[k][l].rgbtGreen * (0);
@@ -232,17 +232,17 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
                         }
 
                         // THIRD HORIZONTAL LINE multiply colors for correct matrix and add them to summ variable
-                        if(k = i-1 && l = j+1)
+                        if(k == i-1 && l == j+1)
                         {
                             GyR += copy[k][l].rgbtRed * 1;
                             GyG += copy[k][l].rgbtGreen * 1;
                             GyB += copy[k][l].rgbtBlue * 1;
-                        } else if(k = i && l = j+1)
+                        } else if(k == i && l == j+1)
                         {
                             GyR += copy[k][l].rgbtRed * 2;
                             GyG += copy[k][l].rgbtGreen * 2;
                             GyB += copy[k][l].rgbtBlue * 2;
-                        } else if(k = i+1 && l = j+1)
+                        } else if(k == i+1 && l == j+1)
                         {
                             GyR += copy[k][l].rgbtRed * 1;
                             GyG += copy[k][l].rgbtGreen * 1;
@@ -254,9 +254,9 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
             }
 
             // apply formula to pixel's colour channels
-            image[k][l].rgbtRed = sqrt(GxR^2 + GyR^2);
-            image[k][l].rgbtGreen = sqrt(GxG^2 + GyG^2);
-            image[k][l].rgbtBlue = sqrt(GxB^2 + GyB^2);
+            image[i][j].rgbtRed = sqrt(GxR^2 + GyR^2);
+            image[i][j].rgbtGreen = sqrt(GxG^2 + GyG^2);
+            image[i][j].rgbtBlue = sqrt(GxB^2 + GyB^2);
         }
     }
 
