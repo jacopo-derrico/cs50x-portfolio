@@ -203,12 +203,12 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
                             GyR += copy[k][l].rgbtRed * (-1);
                             GyG += copy[k][l].rgbtGreen * (-1);
                             GyB += copy[k][l].rgbtBlue * (-1);
-                        } else if(k = i-1 && l = j)
+                        } else if(k = i && l = j-1)
                         {
                             GyR += copy[k][l].rgbtRed * (-2);
                             GyG += copy[k][l].rgbtGreen * (-2);
                             GyB += copy[k][l].rgbtBlue * (-2);
-                        } else if(k = i-1 && l = j+1)
+                        } else if(k = i+1 && l = j-1)
                         {
                             GyR += copy[k][l].rgbtRed * (-1);
                             GyG += copy[k][l].rgbtGreen * (-1);
