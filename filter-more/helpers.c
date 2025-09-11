@@ -130,7 +130,7 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
                 for (int l = j-1; l < j+1; l++)
                 {
                     // check if pixel actually exist
-                    if(k >= 0 <= width && l >= 0 <= height)
+                    if(k >= 0 && k < height && l >= 0 && l < width)
                     {
                         // FIRST VERTICAL LINE multiply colors for correct matrix and add them to summ variable
                         if(k == i-1 && l == j-1)
@@ -194,7 +194,7 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
                 for (int l = j-1; l < j+1; l++)
                 {
                     // check if pixel actually exist
-                    if(k >= 0 <= width && l >= 0 <= height)
+                    if(k >= 0 && k < height && l >= 0 && l < width)
                     {
                         // FIRST HORIZONTAL LINE multiply colors for correct matrix and add them to summ variable
                         if(k == i-1 && l == j-1)
