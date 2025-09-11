@@ -252,6 +252,11 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
                     }
                 }
             }
+
+            // apply formula to pixel's colour channels
+            image[k][l].rgbtRed = sqrt(GxR^2 + GyR^2);
+            image[k][l].rgbtGreen = sqrt(GxG^2 + GyG^2);
+            image[k][l].rgbtBlue = sqrt(GxB^2 + GyB^2);
         }
     }
 
