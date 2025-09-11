@@ -255,9 +255,9 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
             }
 
             // apply formula to pixel's colour channels
-            int newR = capColor(sqrt(GxR*GxR + GyR*GyR));
-            int newG = capColor(sqrt(GxG*GxG + GyG*GyG));
-            int newB = capColor(sqrt(GxB*GxB + GyB*GyB));
+            int newR = capColor(sqrt((GxR*GxR + GyR*GyR)/100));
+            int newG = capColor(sqrt((GxG*GxG + GyG*GyG)/100));
+            int newB = capColor(sqrt((GxB*GxB + GyB*GyB)/100));
 
             image[i][j].rgbtRed = newR;
             image[i][j].rgbtGreen = newG;
