@@ -216,7 +216,7 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
                         }
 
                         // SECOND HORIZONTAL LINE multiply colors for correct matrix and add them to summ variable
-                        if(k = i)
+                        if(l = j)
                         {
                             GyR += copy[k][l].rgbtRed * (0);
                             GyG += copy[k][l].rgbtGreen * (0);
@@ -232,12 +232,12 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
                         }
 
                         // THIRD HORIZONTAL LINE multiply colors for correct matrix and add them to summ variable
-                        if(k = i+1 && l = j-1)
+                        if(k = i-1 && l = j+1)
                         {
                             GyR += copy[k][l].rgbtRed * 1;
                             GyG += copy[k][l].rgbtGreen * 1;
                             GyB += copy[k][l].rgbtBlue * 1;
-                        } else if(k = i+1 && l = j)
+                        } else if(k = i && l = j+1)
                         {
                             GyR += copy[k][l].rgbtRed * 2;
                             GyG += copy[k][l].rgbtGreen * 2;
