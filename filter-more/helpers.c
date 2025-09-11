@@ -1,4 +1,5 @@
 #include "helpers.h"
+#include <math.h>
 
 // Convert image to grayscale
 void grayscale(int height, int width, RGBTRIPLE image[height][width])
@@ -112,8 +113,6 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
     {
         for (int j = 0; j < width; j++)
         {
-            // take 8 pixel around this - for each retrieve R then G then B - multiply for matrix and sum all
-            // create new value for the pixel with sqrt(Gx^2 + Gy^2)
 
             // sum color channels for Gx matrix
             int GxR =  0;
