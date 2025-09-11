@@ -113,10 +113,19 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
         for (int j = 0; j < width; j++)
         {
             // take 8 pixel around this - for each retrieve R then G then B - multiply for matrix and sum all
-            // create new  value for the pixel with sqrt(Gx^2 + Gy^2)
+            // create new value for the pixel with sqrt(Gx^2 + Gy^2)
 
-            int pxSumR =  0;
-            // loop again to check pixels around the target
+            // sum color channels for Gx matrix
+            int GxR =  0;
+            int GxG =  0;
+            int GxB =  0;
+
+            // sum color channels for Gy matrix
+            int GyR =  0;
+            int GyG =  0;
+            int GyB =  0;
+
+            // loop again to check pixels for Gx matrix
             for (int k = i-1; k <= i+1; k++)
             {
                 for (int l = j-1; l < j+1; l++)
@@ -124,12 +133,122 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
                     // check if pixel actually exist
                     if(k >= 0 <= width && l >= 0 <= height)
                     {
-                        // check coloors from copy
-                        newR += copy[k][l].rgbtRed;
-                        newG += copy[k][l].rgbtGreen;
-                        newB += copy[k][l].rgbtBlue;
+                        // FIRST VERTICAL LINE multiply colors for correct matrix and add them to summ variable
+                        if(k = i-1 && l = j-1)
+                        {
+                            GxR += copy[k][l].rgbtRed * (-1);
+                            GxG += copy[k][l].rgbtGreen * (-1);
+                            GxB += copy[k][l].rgbtBlue * (-1);
+                        } else if(k = i-1 && l = j)
+                        {
+                            GxR += copy[k][l].rgbtRed * (-2);
+                            GxG += copy[k][l].rgbtGreen * (-2);
+                            GxB += copy[k][l].rgbtBlue * (-2);
+                        } else if(k = i-1 && l = j+1)
+                        {
+                            GxR += copy[k][l].rgbtRed * (-1);
+                            GxG += copy[k][l].rgbtGreen * (-1);
+                            GxB += copy[k][l].rgbtBlue * (-1);
+                        }
 
-                        pixelCount++;
+                        // SECOND VERTICAL LINE multiply colors for correct matrix and add them to summ variable
+                        if(k = i)
+                        {
+                            GxR += copy[k][l].rgbtRed * (0);
+                            GxG += copy[k][l].rgbtGreen * (0);
+                            GxB += copy[k][l].rgbtBlue * (0);
+
+                            GxR += copy[k][l].rgbtRed * (0);
+                            GxG += copy[k][l].rgbtGreen * (0);
+                            GxB += copy[k][l].rgbtBlue * (0);
+
+                            GxR += copy[k][l].rgbtRed * (0);
+                            GxG += copy[k][l].rgbtGreen * (0);
+                            GxB += copy[k][l].rgbtBlue * (0);
+                        }
+
+                        // THIRD VERTICAL LINE multiply colors for correct matrix and add them to summ variable
+                        if(k = i+1 && l = j-1)
+                        {
+                            GxR += copy[k][l].rgbtRed * 1;
+                            GxG += copy[k][l].rgbtGreen * 1;
+                            GxB += copy[k][l].rgbtBlue * 1;
+                        } else if(k = i+1 && l = j)
+                        {
+                            GxR += copy[k][l].rgbtRed * 2;
+                            GxG += copy[k][l].rgbtGreen * 2;
+                            GxB += copy[k][l].rgbtBlue * 2;
+                        } else if(k = i+1 && l = j+1)
+                        {
+                            GxR += copy[k][l].rgbtRed * 1;
+                            GxG += copy[k][l].rgbtGreen * 1;
+                            GxB += copy[k][l].rgbtBlue * 1;
+                        }
+
+                    }
+                }
+            }
+
+            // loop again to check pixels for Gy matrix
+            for (int k = i-1; k <= i+1; k++)
+            {
+                for (int l = j-1; l < j+1; l++)
+                {
+                    // check if pixel actually exist
+                    if(k >= 0 <= width && l >= 0 <= height)
+                    {
+                        // FIRST HORIZONTAL LINE multiply colors for correct matrix and add them to summ variable
+                        if(k = i-1 && l = j-1)
+                        {
+                            GyR += copy[k][l].rgbtRed * (-1);
+                            GyG += copy[k][l].rgbtGreen * (-1);
+                            GyB += copy[k][l].rgbtBlue * (-1);
+                        } else if(k = i-1 && l = j)
+                        {
+                            GyR += copy[k][l].rgbtRed * (-2);
+                            GyG += copy[k][l].rgbtGreen * (-2);
+                            GyB += copy[k][l].rgbtBlue * (-2);
+                        } else if(k = i-1 && l = j+1)
+                        {
+                            GyR += copy[k][l].rgbtRed * (-1);
+                            GyG += copy[k][l].rgbtGreen * (-1);
+                            GyB += copy[k][l].rgbtBlue * (-1);
+                        }
+
+                        // SECOND HORIZONTAL LINE multiply colors for correct matrix and add them to summ variable
+                        if(k = i)
+                        {
+                            GyR += copy[k][l].rgbtRed * (0);
+                            GyG += copy[k][l].rgbtGreen * (0);
+                            GyB += copy[k][l].rgbtBlue * (0);
+
+                            GyR += copy[k][l].rgbtRed * (0);
+                            GyG += copy[k][l].rgbtGreen * (0);
+                            GyB += copy[k][l].rgbtBlue * (0);
+
+                            GyR += copy[k][l].rgbtRed * (0);
+                            GyG += copy[k][l].rgbtGreen * (0);
+                            GyB += copy[k][l].rgbtBlue * (0);
+                        }
+
+                        // THIRD HORIZONTAL LINE multiply colors for correct matrix and add them to summ variable
+                        if(k = i+1 && l = j-1)
+                        {
+                            GyR += copy[k][l].rgbtRed * 1;
+                            GyG += copy[k][l].rgbtGreen * 1;
+                            GyB += copy[k][l].rgbtBlue * 1;
+                        } else if(k = i+1 && l = j)
+                        {
+                            GyR += copy[k][l].rgbtRed * 2;
+                            GyG += copy[k][l].rgbtGreen * 2;
+                            GyB += copy[k][l].rgbtBlue * 2;
+                        } else if(k = i+1 && l = j+1)
+                        {
+                            GyR += copy[k][l].rgbtRed * 1;
+                            GyG += copy[k][l].rgbtGreen * 1;
+                            GyB += copy[k][l].rgbtBlue * 1;
+                        }
+
                     }
                 }
             }
