@@ -97,5 +97,43 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
 // Detect edges
 void edges(int height, int width, RGBTRIPLE image[height][width])
 {
+    // Create a copy of image
+    RGBTRIPLE copy[height][width];
+    for (int i = 0; i < height; i++)
+    {
+        for (int j = 0; j < width; j++)
+        {
+            copy[i][j] = image[i][j];
+        }
+    }
+
+    // loop through pixels
+    for (int i = 0; i < height; i++)
+    {
+        for (int j = 0; j < width; j++)
+        {
+            // take 8 pixel around this - for each retrieve R then G then B - multiply for matrix and sum all
+            // create new  value for the pixel with sqrt(Gx^2 + Gy^2)
+            
+            // loop again to check pixels around the target
+            for (int k = i-1; k <= i+1; k++)
+            {
+                for (int l = j-1; l < j+1; l++)
+                {
+                    // check if pixel actually exist
+                    if(k >= 0 <= width && l >= 0 <= height)
+                    {
+                        // check coloors from copy
+                        newR += copy[k][l].rgbtRed;
+                        newG += copy[k][l].rgbtGreen;
+                        newB += copy[k][l].rgbtBlue;
+
+                        pixelCount++;
+                    }
+                }
+            }
+        }
+    }
+
     return;
 }
