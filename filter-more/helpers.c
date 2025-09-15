@@ -14,7 +14,7 @@ void grayscale(int height, int width, RGBTRIPLE image[height][width])
         for (int j = 0; j < width; j++)
         {
             // check this: (float)(image[i][j].rgbtBlue + image[i][j].rgbtGreen + image[i][j].rgbtRed) / 3
-            float average = (image[i][j].rgbtBlue + image[i][j].rgbtGreen + image[i][j].rgbtRed) / 3;
+            float average = ((float)image[i][j].rgbtBlue + image[i][j].rgbtGreen + image[i][j].rgbtRed) / 3;
             average = round(average);
             image[i][j].rgbtBlue = average;
             image[i][j].rgbtGreen = average;
@@ -27,7 +27,7 @@ void grayscale(int height, int width, RGBTRIPLE image[height][width])
 // Reflect image horizontally
 void reflect(int height, int width, RGBTRIPLE image[height][width])
 {
-    // loop pixels on half width, ignnoring eventual middle pixels
+    // loop pixels on half width, ignoring eventual middle pixels
     // use image width to determine position on corresponding pixel on other side
     // swap pixels with temporary variable
     for (int i = 0; i < height; i++)
@@ -63,7 +63,7 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
             int newR = 0;
             int newG = 0;
             int newB = 0;
-            int pixelCount = 0; //numbeer of actuall pixels aroung the target one
+            int pixelCount = 0; //number of actual pixels
 
             // loop again to check pixels around the target
             for (int k = i-1; k <= i+1; k++)
@@ -71,7 +71,7 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
                 for (int l = j-1; l < j+1; l++)
                 {
                     // check if pixel actually exist
-                    if(k >= 0 <= width && l >= 0 <= height)
+                    if(0 <= k && k <= height-1 && 0 <= l && l <= width-1)
                     {
                         // check coloors from copy
                         newR += copy[k][l].rgbtRed;
@@ -84,14 +84,14 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
             }
 
             // average numbers
-            newR = newR / pixelCount;
-            newG = newG / pixelCount;
-            newB = newB / pixelCount;
+            int roundNewR = round((float)newR / pixelCount);
+            int roundNewG = round((float)newG / pixelCount);
+            int roundNewB = round((float)newB / pixelCount);
 
             // apply new RGB to target pixel in original image
-            image[i][j].rgbtRed = round(newR);
-            image[i][j].rgbtGreen = round(newG);
-            image[i][j].rgbtBlue = round(newB);
+            image[i][j].rgbtRed = roundNewR;
+            image[i][j].rgbtGreen = roundNewG;
+            image[i][j].rgbtBlue = roundNewB;
         }
     }
     return;
@@ -132,7 +132,7 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
                 for (int l = j-1; l < j+1; l++)
                 {
                     // check if pixel actually exist
-                    if(k >= 0 && k < height && l >= 0 && l < width)
+                    if(k >= 0 && k < height-1 && l >= 0 && l < width-1)
                     {
                         // FIRST VERTICAL LINE multiply colors for correct matrix and add them to summ variable
                         if(k == i-1 && l == j-1)
