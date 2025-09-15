@@ -1,7 +1,7 @@
 #include "helpers.h"
 #include <math.h>
 
-int capColor(float value);
+int capColor(int value);
 
 // Convert image to grayscale
 void grayscale(int height, int width, RGBTRIPLE image[height][width])
@@ -244,9 +244,13 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
             }
 
             // apply formula to pixel's colour channels
-            int newR = capColor(sqrt(GxR*GxR + GyR*GyR));
-            int newG = capColor(sqrt(GxG*GxG + GyG*GyG));
-            int newB = capColor(sqrt(GxB*GxB + GyB*GyB));
+            int sqrtR = sqrt(GxR*GxR + GyR*GyR);
+            int sqrtG = sqrt(GxG*GxG + GyG*GyG);
+            int sqrtB = sqrt(GxB*GxB + GyB*GyB);
+
+            int newR = capColor(sqrtR);
+            int newG = capColor(sqrtG);
+            int newB = capColor(sqrtB);
 
             image[i][j].rgbtRed = newR;
             image[i][j].rgbtGreen = newG;
@@ -259,7 +263,7 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
 
 
 // cap color integer to 255 if exceed
-int capColor(float value)
+int capColor(int value)
 {
     if(value >255)
     {
