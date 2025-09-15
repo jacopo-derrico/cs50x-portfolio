@@ -129,11 +129,12 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
             // loop again to check pixels for Gx matrix
             for (int k = i-1; k <= i+1; k++)
             {
-                for (int l = j-1; l < j+1; l++)
+                for (int l = j-1; l <= j+1; l++)
                 {
                     // check if pixel actually exist
                     if(k >= 0 && k < height-1 && l >= 0 && l < width-1)
                     {
+                        // CHECK GX MATRIX
                         // FIRST VERTICAL LINE multiply colors for correct matrix and add them to summ variable
                         if(k == i-1 && l == j-1)
                         {
@@ -186,18 +187,7 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
                             GxB += copy[k][l].rgbtBlue * 1;
                         }
 
-                    }
-                }
-            }
-
-            // loop again to check pixels for Gy matrix
-            for (int k = i-1; k <= i+1; k++)
-            {
-                for (int l = j-1; l < j+1; l++)
-                {
-                    // check if pixel actually exist
-                    if(k >= 0 && k < height && l >= 0 && l < width)
-                    {
+                        // CHECK GY MATRIX
                         // FIRST HORIZONTAL LINE multiply colors for correct matrix and add them to summ variable
                         if(k == i-1 && l == j-1)
                         {
@@ -249,11 +239,10 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
                             GyG += copy[k][l].rgbtGreen * 1;
                             GyB += copy[k][l].rgbtBlue * 1;
                         }
-
                     }
                 }
             }
-
+            
             // apply formula to pixel's colour channels
             int newR = capColor(sqrt(GxR*GxR + GyR*GyR));
             int newG = capColor(sqrt(GxG*GxG + GyG*GyG));
