@@ -68,7 +68,7 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
             // loop again to check pixels around the target
             for (int k = i-1; k <= i+1; k++)
             {
-                for (int l = j-1; l < j+1; l++)
+                for (int l = j-1; l <= j+1; l++)
                 {
                     // check if pixel actually exist
                     if(0 <= k && k <= height-1 && 0 <= l && l <= width-1)
