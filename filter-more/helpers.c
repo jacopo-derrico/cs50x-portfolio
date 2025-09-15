@@ -1,7 +1,7 @@
 #include "helpers.h"
 #include <math.h>
 
-int capColor(int value);
+int capColor(float value);
 
 // Convert image to grayscale
 void grayscale(int height, int width, RGBTRIPLE image[height][width])
@@ -259,7 +259,7 @@ void edges(int height, int width, RGBTRIPLE image[height][width])
 
 
 // cap color integer to 255 if exceed
-int capColor(int value)
+int capColor(float value)
 {
     if(value >255)
     {
