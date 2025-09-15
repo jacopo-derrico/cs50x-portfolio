@@ -267,7 +267,7 @@ int capColor(int value)
 {
     if(value >255)
     {
-        return value = 255;
+        return 255;
     }
     return value;
 }
