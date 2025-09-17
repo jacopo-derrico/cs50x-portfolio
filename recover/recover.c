@@ -68,9 +68,13 @@ int main(int argc, char *argv[])
 
             fwrite(buffer, BLOCK_SIZE, 1, img);
             printf("ritte on img\n");
+
+            fclose(img);
         } else if(img != NULL)
         {
+            fopen(filename, "w");
             fwrite(buffer, BLOCK_SIZE, 1, img);
+            fclose(img);
         }
     }
     // close ramaining files
