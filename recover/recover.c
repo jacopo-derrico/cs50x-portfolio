@@ -31,8 +31,6 @@ int main(int argc, char *argv[])
 
     // count how many jpg found till now
     int recoveredJPG = 0;
-    // controller for new images
-    // int newImage = 0;
 
     while(!fileEnded)
     {
@@ -47,8 +45,6 @@ int main(int argc, char *argv[])
 
         char filename[8];
 
-        printf("to check new jpg\n");
-
         if(buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff && (buffer[3] & 0xf0) == 0xe0)
         {
             if(img != NULL)
@@ -56,9 +52,6 @@ int main(int argc, char *argv[])
                 fclose(img);
             }
 
-            // newImage = 1;
-
-            printf("new jpg\n");
             // create the file with correct name
             sprintf(filename, "%03i.jpg", recoveredJPG);
             // add 1 to jpg counter
@@ -67,11 +60,9 @@ int main(int argc, char *argv[])
             img = fopen(filename, "w");
 
             fwrite(buffer, BLOCK_SIZE, 1, img);
-            printf("write on new img\n");
 
         } else if(img != NULL)
         {
-            printf("write on old img\n");
             fwrite(buffer, BLOCK_SIZE, 1, img);
         }
     }
