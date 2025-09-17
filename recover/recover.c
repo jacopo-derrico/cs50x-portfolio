@@ -30,11 +30,9 @@ int main(int argc, char *argv[])
     {
         unsigned char buffer[BLOCK_SIZE];
         int readBytes = fread(buffer, 1, BLOCK_SIZE, corrFile);
-        printf("%i\n", readBytes);
         // check if card ended
         if(readBytes < 512  && readBytes > 0)
         {
-            printf("%i\n", readBytes);
             //  write bytes remaining to last image
             if(img != NULL)
             {
@@ -44,7 +42,6 @@ int main(int argc, char *argv[])
             fileEnded = 1;
         } else if(readBytes == 0)
         {
-            printf("closing");
             if(img != NULL)
             {
                 fclose(img);
@@ -71,7 +68,7 @@ int main(int argc, char *argv[])
 
                 img = fopen(filename, "w");
                 fwrite(buffer, BLOCK_SIZE, 1, img);
-                
+
 
 
             } else if(img != NULL)
