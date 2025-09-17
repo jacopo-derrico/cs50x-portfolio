@@ -35,15 +35,15 @@ int main(int argc, char *argv[])
     while(!fileEnded)
     {
         unsigned char buffer[BLOCK_SIZE];
-        int readBytes = fread(buffer, BLOCK_SIZE, 1, corrFile);
+        int readBytes = fread(buffer, 1, BLOCK_SIZE, corrFile);
 
         // check if card ended
-        if(readBytes != 1)
+        if(readBytes != 512)
         {
-            int lastBytes = fread(buffer, 1, BLOCK_SIZE, corrFile);
+            // int lastBytes = fread(buffer, 1, BLOCK_SIZE, corrFile);
 
-            fwrite(buffer, lastBytes, 1, img);
-            fclose(img);
+            fwrite(buffer, readBytes, 1, img);
+            // fclose(img);
             fileEnded = 1;
         }
 
