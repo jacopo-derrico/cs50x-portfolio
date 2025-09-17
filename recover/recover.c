@@ -51,7 +51,7 @@ int main(int argc, char *argv[])
         // {
         //     fclose(img);
         // }
-        printf("fino qui ok\n");
+        printf("to check new jpg\n");
 
         if(buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff && (buffer[3] & 0xf0) == 0xe0)
         {
@@ -62,14 +62,14 @@ int main(int argc, char *argv[])
 
             newImage = true;
 
-            printf("jpg?\n");
+            printf("new jpg\n");
+            recoveredJPG++;
             sprintf(filename, "%03i.jpg", recoveredJPG);
             img = fopen(filename, "w");
             if(img != NULL)
             {
                 printf("img null?\n");
                 fwrite(buffer, BLOCK_SIZE, 1, img);
-                recoveredJPG++;
             }
         } else
         {
