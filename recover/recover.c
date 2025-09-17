@@ -45,7 +45,10 @@ int main(int argc, char *argv[])
         } else if(readBytes == 0)
         {
             printf("closing");
-            fclose(img);
+            if(img != NULL)
+            {
+                fclose(img);
+            }
             fileEnded = 1;
         }
 
@@ -63,9 +66,12 @@ int main(int argc, char *argv[])
             // add 1 to jpg counter
             recoveredJPG++;
 
-            img = fopen(filename, "w");
+            if(img != NULL)
+            {
+                img = fopen(filename, "w");
+                fwrite(buffer, BLOCK_SIZE, 1, img);
+            }
 
-            fwrite(buffer, BLOCK_SIZE, 1, img);
 
         } else if(img != NULL)
         {
