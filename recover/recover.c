@@ -45,14 +45,18 @@ int main(int argc, char *argv[])
 
         char filename[8];
 
-        if(img != NULL)
-        {
-            fclose(img);
-        }
+        bool newImage = false;
+
+        // if(img != NULL)
+        // {
+        //     fclose(img);
+        // }
         printf("fino qui ok\n");
 
         if(buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff && (buffer[3] & 0xf0) == 0xe0)
         {
+            newImage = true;
+
             printf("jpg?\n");
             sprintf(filename, "%03i.jpg", recoveredJPG);
             img = fopen(filename, "w");
