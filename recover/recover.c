@@ -26,9 +26,9 @@ int main(int argc, char *argv[])
     // count how many jpg found till now
     int recoveredJPG = 0;
 
+    unsigned char buffer[BLOCK_SIZE];
     while(!fileEnded)
     {
-        unsigned char buffer[BLOCK_SIZE];
         int readBytes = fread(buffer, 1, BLOCK_SIZE, corrFile);
         printf("%i\n", readBytes);
         // check if card ended
