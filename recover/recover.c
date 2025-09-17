@@ -67,14 +67,11 @@ int main(int argc, char *argv[])
             img = fopen(filename, "w");
 
             fwrite(buffer, BLOCK_SIZE, 1, img);
-            printf("ritte on img\n");
+            printf("writte on img\n");
 
-            fclose(img);
         } else if(img != NULL)
         {
-            fopen(filename, "w");
             fwrite(buffer, BLOCK_SIZE, 1, img);
-            fclose(img);
         }
     }
     // close ramaining files
