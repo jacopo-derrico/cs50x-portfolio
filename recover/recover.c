@@ -70,5 +70,6 @@ int main(int argc, char *argv[])
         }
     }
     // close ramaining files
+    fclose(img);
     fclose(corrFile);
 }
