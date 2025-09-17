@@ -20,37 +20,31 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    // loop: read 512 bytes into buffer
-        // if start new jpg
-            // if first jpg save it with name and close
-            // else
-        // else
-            // if already found jpg
     int fileEnded = 0;
     FILE *img;
 
     // count how many jpg found till now
     int recoveredJPG = 0;
-    unsigned char buffer[BLOCK_SIZE];
 
-    while(fread(buffer, 1, BLOCK_SIZE, corrFile) == 512)
+    while(!fileEnded)
     {
-        // int readBytes = fread(buffer, 1, BLOCK_SIZE, corrFile);
-        // printf("%i\n", readBytes);
+        unsigned char buffer[BLOCK_SIZE];
+        int readBytes = fread(buffer, 1, BLOCK_SIZE, corrFile);
+        printf("%i\n", readBytes);
         // check if card ended
-        // if(readBytes < 512  && readBytes > 0)
-        // {
-        //     printf("%i\n", readBytes);
-        //     //  write bytes remaining to last image
-        //     fwrite(buffer, 1, readBytes, img);
-        //     fclose(img);
-        //     fileEnded = 1;
-        // } else if(readBytes == 0)
-        // {
-        //     printf("closing");
-        //     fclose(img);
-        //     fileEnded = 1;
-        // }
+        if(readBytes < 512  && readBytes > 0)
+        {
+            printf("%i\n", readBytes);
+            //  write bytes remaining to last image
+            fwrite(buffer, 1, readBytes, img);
+            fclose(img);
+            fileEnded = 1;
+        } else if(readBytes == 0)
+        {
+            printf("closing");
+            fclose(img);
+            fileEnded = 1;
+        }
 
         char filename[8];
 
