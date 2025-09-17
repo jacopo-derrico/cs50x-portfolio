@@ -21,7 +21,7 @@ int main(int argc, char *argv[])
     }
 
     int fileEnded = 0;
-    FILE *img;
+    FILE *img = NULL;
 
     // count how many jpg found till now
     int recoveredJPG = 0;
