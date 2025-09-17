@@ -32,7 +32,7 @@ int main(int argc, char *argv[])
     // count how many jpg found till now
     int recoveredJPG = 0;
     // controller for new images
-    int newImage = 0;
+    // int newImage = 0;
 
     while(!fileEnded)
     {
@@ -51,12 +51,12 @@ int main(int argc, char *argv[])
 
         if(buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff && (buffer[3] & 0xf0) == 0xe0)
         {
-            if(newImage = 0 || img != NULL)
+            if(img != NULL)
             {
                 fclose(img);
             }
 
-            newImage = 1;
+            // newImage = 1;
 
             printf("new jpg\n");
             // create the file with correct name
