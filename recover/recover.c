@@ -43,6 +43,7 @@ int main(int argc, char *argv[])
             int lastBytes = fread(buffer, 1, BLOCK_SIZE, corrFile);
 
             fwrite(buffer, lastBytes, 1, img);
+            fclose(img);
             fileEnded = 1;
         }
 
