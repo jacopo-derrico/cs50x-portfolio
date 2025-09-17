@@ -36,7 +36,10 @@ int main(int argc, char *argv[])
         {
             printf("%i\n", readBytes);
             //  write bytes remaining to last image
-            fwrite(buffer, 1, readBytes, img);
+            if(img != NULL)
+            {
+                fwrite(buffer, 1, readBytes, img);
+            }
             fclose(img);
             fileEnded = 1;
         } else if(readBytes == 0)
