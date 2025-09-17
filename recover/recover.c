@@ -55,7 +55,7 @@ int main(int argc, char *argv[])
 
         if(buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff && (buffer[3] & 0xf0) == 0xe0)
         {
-            if(newImage = 0)
+            if(newImage = 0 && img != NULL)
             {
                 fclose(img);
             }
@@ -63,14 +63,15 @@ int main(int argc, char *argv[])
             newImage = 1;
 
             printf("new jpg\n");
-            recoveredJPG++;
+            // create the file with correct name
             sprintf(filename, "%03i.jpg", recoveredJPG);
+            // add 1 to jpg counter
+            recoveredJPG++;
+
             img = fopen(filename, "w");
-            if(img != NULL)
-            {
-                printf("img null?\n");
-                fwrite(buffer, BLOCK_SIZE, 1, img);
-            }
+
+            printf("img null?\n");
+            fwrite(buffer, BLOCK_SIZE, 1, img);
         } else
         {
             if(img != NULL)
