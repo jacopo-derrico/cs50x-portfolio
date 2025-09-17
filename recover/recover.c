@@ -67,10 +67,11 @@ int main(int argc, char *argv[])
             img = fopen(filename, "w");
 
             fwrite(buffer, BLOCK_SIZE, 1, img);
-            printf("writte on img\n");
+            printf("write on new img\n");
 
         } else if(img != NULL)
         {
+            printf("write on old img\n");
             fwrite(buffer, BLOCK_SIZE, 1, img);
         }
     }
