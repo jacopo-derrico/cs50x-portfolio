@@ -40,6 +40,8 @@ int main(int argc, char *argv[])
         // check if card ended
         if(readBytes != 1)
         {
+            int last bytesfread(buffer, 1, BLOCK_SIZE, corrFile);
+
             fwrite(buffer, readBytes, 1, img);
             fileEnded = 1;
         }
