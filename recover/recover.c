@@ -26,11 +26,13 @@ int main(int argc, char *argv[])
             // else
         // else
             // if already found jpg
-    bool fileEnded = false;
+    int fileEnded = 0;
     FILE *img;
 
     // count how many jpg found till now
     int recoveredJPG = 0;
+    // controller for new images
+    int newImage = 0;
 
     while(!fileEnded)
     {
@@ -40,12 +42,10 @@ int main(int argc, char *argv[])
         // check if card ended
         if(readBytes != 1)
         {
-            fileEnded = true;
+            fileEnded = 1;
         }
 
         char filename[8];
-
-        bool newImage = false;
 
         // if(img != NULL)
         // {
@@ -55,12 +55,12 @@ int main(int argc, char *argv[])
 
         if(buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff && (buffer[3] & 0xf0) == 0xe0)
         {
-            if(newImage = false)
+            if(newImage = 0)
             {
                 fclose(img);
             }
 
-            newImage = true;
+            newImage = 1;
 
             printf("new jpg\n");
             recoveredJPG++;
