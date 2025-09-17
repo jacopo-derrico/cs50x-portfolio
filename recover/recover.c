@@ -68,11 +68,10 @@ int main(int argc, char *argv[])
                 // add 1 to jpg counter
                 recoveredJPG++;
 
-                if(img != NULL)
-                {
-                    img = fopen(filename, "w");
-                    fwrite(buffer, BLOCK_SIZE, 1, img);
-                }
+
+                img = fopen(filename, "w");
+                fwrite(buffer, BLOCK_SIZE, 1, img);
+                
 
 
             } else if(img != NULL)
