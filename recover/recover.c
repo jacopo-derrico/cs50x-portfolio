@@ -26,7 +26,7 @@ int main(int argc, char *argv[])
             // else
         // else
             // if already found jpg
-    int fileEnded = 0;
+    bool fileEnded = false;
     FILE *img;
 
     // count how many jpg found till now
@@ -40,7 +40,7 @@ int main(int argc, char *argv[])
         // check if card ended
         if(readBytes != 1)
         {
-            fileEnded = 1;
+            fileEnded = true;
         }
 
         char filename[8];
