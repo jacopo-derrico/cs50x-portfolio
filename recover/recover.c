@@ -72,12 +72,9 @@ int main(int argc, char *argv[])
 
             printf("img null?\n");
             fwrite(buffer, BLOCK_SIZE, 1, img);
-        } else
+        } else if(newImage = 0 && img != NULL)
         {
-            if(img != NULL)
-            {
-                fwrite(buffer, BLOCK_SIZE, 1, img);
-            }
+            fwrite(buffer, BLOCK_SIZE, 1, img);
         }
     }
     // close ramaining files
