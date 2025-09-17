@@ -70,8 +70,8 @@ int main(int argc, char *argv[])
 
             img = fopen(filename, "w");
 
-            printf("img null?\n");
             fwrite(buffer, BLOCK_SIZE, 1, img);
+            printf("ritte on img\n");
         } else if(newImage = 0 && img != NULL)
         {
             fwrite(buffer, BLOCK_SIZE, 1, img);
