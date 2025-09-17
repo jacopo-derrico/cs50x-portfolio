@@ -47,15 +47,11 @@ int main(int argc, char *argv[])
 
         char filename[8];
 
-        // if(img != NULL)
-        // {
-        //     fclose(img);
-        // }
         printf("to check new jpg\n");
 
         if(buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff && (buffer[3] & 0xf0) == 0xe0)
         {
-            if(newImage = 0 && img != NULL)
+            if(newImage = 0 || img != NULL)
             {
                 fclose(img);
             }
