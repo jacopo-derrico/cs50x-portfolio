@@ -55,6 +55,11 @@ int main(int argc, char *argv[])
 
         if(buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff && (buffer[3] & 0xf0) == 0xe0)
         {
+            if(newImage = false)
+            {
+                fclose(img);
+            }
+
             newImage = true;
 
             printf("jpg?\n");
