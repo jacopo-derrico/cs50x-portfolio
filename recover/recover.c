@@ -54,28 +54,31 @@ int main(int argc, char *argv[])
 
         char filename[8];
 
-        if(buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff && (buffer[3] & 0xf0) == 0xe0)
+        if(readBytes == BLOCK_SIZE)
         {
-            if(img != NULL)
+            if(buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff && (buffer[3] & 0xf0) == 0xe0)
             {
-                fclose(img);
-            }
+                if(img != NULL)
+                {
+                    fclose(img);
+                }
 
-            // create the file with correct name
-            sprintf(filename, "%03i.jpg", recoveredJPG);
-            // add 1 to jpg counter
-            recoveredJPG++;
+                // create the file with correct name
+                sprintf(filename, "%03i.jpg", recoveredJPG);
+                // add 1 to jpg counter
+                recoveredJPG++;
 
-            if(img != NULL)
+                if(img != NULL)
+                {
+                    img = fopen(filename, "w");
+                    fwrite(buffer, BLOCK_SIZE, 1, img);
+                }
+
+
+            } else if(img != NULL)
             {
-                img = fopen(filename, "w");
                 fwrite(buffer, BLOCK_SIZE, 1, img);
             }
-
-
-        } else if(img != NULL)
-        {
-            fwrite(buffer, BLOCK_SIZE, 1, img);
         }
     }
     // close ramaining files
