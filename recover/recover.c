@@ -64,15 +64,9 @@ int main(int argc, char *argv[])
 
             fwrite(buffer, BLOCK_SIZE, 1, img);
 
-        } else
+        } else if(img != NULL)
         {
-            if(img != NULL)
-            {
-                fwrite(buffer, BLOCK_SIZE, 1, img);
-            }  else if(img == NULL)
-            {
-                fclose(img);
-            }
+            fwrite(buffer, BLOCK_SIZE, 1, img);
         }
     }
     // close ramaining files
