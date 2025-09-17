@@ -68,7 +68,7 @@ int main(int argc, char *argv[])
 
             fwrite(buffer, BLOCK_SIZE, 1, img);
             printf("ritte on img\n");
-        } else if(newImage = 0 && img != NULL)
+        } else if(img != NULL)
         {
             fwrite(buffer, BLOCK_SIZE, 1, img);
         }
