@@ -42,6 +42,7 @@ int main(int argc, char *argv[])
             fileEnded = 1;
         } else if(readBytes == 0)
         {
+            
             if(img != NULL)
             {
                 fclose(img);
