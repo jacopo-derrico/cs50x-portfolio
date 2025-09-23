@@ -27,7 +27,6 @@ bool check(const char *word)
     int i = hash(word);
 
     node *cursor = table[i];
-    //cursor->word = word;
 
     // loop through linked list
     while (cursor != NULL)
@@ -111,6 +110,24 @@ unsigned int size(void)
 // Unloads dictionary from memory, returning true if successful, else false
 bool unload(void)
 {
+    for(int i = 0; i <= N; i++)
+    {
+        node *cursor = table[i];
+
+        // loop through linked list
+        while (cursor != NULL)
+        {
+            if (strcasecmp(cursor->word, word) == 0)
+            {
+                return true;
+            }
+            else
+            {
+                cursor = cursor->next;
+            }
+
+        }
+    }
     free(n);
     return false;
 }
