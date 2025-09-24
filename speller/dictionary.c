@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 
 #include "dictionary.h"
 
@@ -16,7 +17,7 @@ typedef struct node
 } node;
 
 // TODO: Choose number of buckets in hash table
-const unsigned int N = 26;
+const unsigned int N = 676;
 
 // Hash table
 node *table[N];
@@ -49,8 +50,15 @@ bool check(const char *word)
 unsigned int hash(const char *word)
 {
     // TODO: Improve this hash function
+    int first_letter = toupper(word[0]) - 'A';
+    int second_letter = 0;
 
-    return toupper(word[0]) - 'A';
+    if (word[1] != '\0')
+    {
+        second_letter = toupper(word[1]) - 'A';
+    }
+
+    return 26 * first_letter + second_letter;
 }
 
 int wordCount = 0;
@@ -110,24 +118,20 @@ unsigned int size(void)
 // Unloads dictionary from memory, returning true if successful, else false
 bool unload(void)
 {
-    for(int i = 0; i <= N; i++)
+    for(int i = 0; i < N; i++)
     {
         node *cursor = table[i];
 
         // loop through linked list
         while (cursor != NULL)
         {
-            if (strcasecmp(cursor->word, word) == 0)
-            {
-                return true;
-            }
-            else
-            {
-                cursor = cursor->next;
-            }
+            node *tmp = cursor;
 
+            cursor = tmp->next;
+
+            free(tmp);
         }
     }
-    free(n);
-    return false;
+
+    return true;
 }
