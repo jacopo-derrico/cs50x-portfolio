@@ -9,11 +9,11 @@ def main():
         return print("Provide database and sequence")
 
     # TODO: Read database file into a variable
-    with open(sys.argv[2]) as file:
+    with open(sys.argv[1]) as file:
         db = csv.DictReader(file)
 
     # TODO: Read DNA sequence file into a variable
-    with open(sys.argv[3]) as file:
+    with open(sys.argv[2]) as file:
         dna = csv.DictReader(file)
 
     # TODO: Find longest match of each STR in DNA sequence
