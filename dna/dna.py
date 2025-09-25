@@ -39,9 +39,12 @@ def main():
                 if person[strs] != matches[index]:
                     matching = False
                 index += 1
+                if index == len(matches):
+                    print(f"person['name']")
+                    break
+                #print(f"str: {person[strs]} mstr{matches[index]}")
+    print(f"No matches")
 
-                print(f"str: {person[strs]} mstr{matches[index]}")
-                print(f"{person['name']}")
 
     return
 
