@@ -34,11 +34,12 @@ def main():
     for person in db:
         index = 0
         matching = True
-        for strs in person:
-            if strs != "name" and matching:
-                if person[strs] != matches[index]:
-                    matching = False
-                index += 1
+        while matching:
+            for strs in person:
+                if strs != "name":
+                    if person[strs] != matches[index]:
+                        matching = False
+                    index += 1
 
 
                 print(f"str: {person[str]} mstr{matches[index]}")
