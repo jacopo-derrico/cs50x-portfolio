@@ -9,20 +9,20 @@ def main():
         return print("Provide database and sequence")
 
     # TODO: Read database file into a variable
-    db = dict()
+    db = []
     with open(sys.argv[1]) as file:
         for row in csv.DictReader(file):
             db.append(row)
 
     # TODO: Read DNA sequence file into a variable
-    dna = dict()
+    dna = []
     with open(sys.argv[2]) as file:
         for row in csv.DictReader(file):
             dna.append(row)
 
     # TODO: Find longest match of each STR in DNA sequence
     matches = []
-    for str in db.fieldnames:
+    for str in db:
         if str > 0:
             new_str = longest_match(dna, str)
             matches += new_str
