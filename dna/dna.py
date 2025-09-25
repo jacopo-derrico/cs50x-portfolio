@@ -32,9 +32,8 @@ def main():
 
     # TODO: Check database for matching profiles
     for person in db:
-        for str in len(person):
+        for str in person:
             if str != "name":
-
 
 
                 print(f"str: {person[str]}")
