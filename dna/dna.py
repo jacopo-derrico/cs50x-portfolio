@@ -47,6 +47,8 @@ def main():
                     print(f"index: {index}")
                 else:
                     matching = False
+                    index = 0
+                print(f"index: {index}")
 
     print(f"{match}")
 
