@@ -9,9 +9,10 @@ def main():
         return print("Provide database and sequence")
 
     # TODO: Read database file into a variable
-    db = 0
+    db = []
     with open(sys.argv[1]) as file:
-        db = csv.DictReader(file)
+        for row in csv.DictReader(file):
+            db += row
 
     # TODO: Read DNA sequence file into a variable
     dna = 0
