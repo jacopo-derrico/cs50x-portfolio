@@ -35,10 +35,9 @@ def main():
     for person in db:
         index = 0
         for strs in person:
-            index += 1
-            if strs != "name":
-                if person[strs] != matches[strs[index]]:
-                    matching = False
+            if strs != "name" and matching:
+                matching = False
+                index += 1
 
 
                 print(f"str: {person[str]}")
