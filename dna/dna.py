@@ -15,7 +15,7 @@ def main():
             db.append(row)
 
     # TODO: Read DNA sequence file into a variable
-    dna = csv.read(sys.argv[2])
+    dna = read(sys.argv[2], "r")
     print(f"r{row}")
 
     # TODO: Find longest match of each STR in DNA sequence
