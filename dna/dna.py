@@ -32,7 +32,8 @@ def main():
     print(f"{matches}")
 
     # TODO: Check database for matching profiles
-    for 
+    for person in db:
+        
 
     return
 
