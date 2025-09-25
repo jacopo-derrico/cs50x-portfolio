@@ -41,7 +41,7 @@ def main():
                 index += 1
 
                 print(f"str: {person[strs]} mstr{matches[index]}")
-                print(f"{person["name"]}")
+                print(f"{person['name']}")
 
     return
 
