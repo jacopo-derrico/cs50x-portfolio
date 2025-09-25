@@ -29,7 +29,7 @@ def main():
                     matches.append(new_str)
 
 
-    #print(f"{matches}")
+    print(f"{matches}")
 
     # TODO: Check database for matching profiles
     match = 0
@@ -38,17 +38,17 @@ def main():
         matching = True
         for strs in person:
             if strs != "name" and matching:
-                #print(f"i: {index} str: {person[strs]} mstr: {matches[index]} {len(matches)-1}")
+                print(f"i: {index} str: {person[strs]} mstr: {matches[index]} {len(matches)-1}")
                 if index == len(matches)-1:
                     match = person['name']
                     break
                 elif int(person[strs]) == int(matches[index]):
                     index += 1
-                    #print(f"index: {index}")
+                    print(f"index: {index}")
                 else:
                     matching = False
                     index = 0
-                #print(f"index: {index}")
+                print(f"index: {index}")
 
     if match != 0:
         print(f"{match}")
