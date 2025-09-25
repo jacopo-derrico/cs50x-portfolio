@@ -40,7 +40,7 @@ def main():
             if strs != "name" and matching:
                 if person[strs] != matches[index]:
                     matching = False
-                print(f"i: {index} str: {person[strs]} mstr{matches[index]}")
+                print(f"i: {index} str: {person[strs]} mstr{matches[index]} {len(matches)}")
                 index += 1
                 if index == len(matches):
                     match = person['name']
