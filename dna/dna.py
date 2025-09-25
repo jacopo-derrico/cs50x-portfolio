@@ -36,7 +36,7 @@ def main():
         matching = True
         for strs in person:
             if strs != "name" and matching:
-                if person[strs] == matches[index]:
+                if person[strs] != matches[index]:
                     matching = False
                 index += 1
 
