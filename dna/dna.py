@@ -35,7 +35,7 @@ def main():
         matching = True
         for str in person:
             if str != "name":
-                if person[str] == 
+                if person[str] == matches[str[index]]
 
 
                 print(f"str: {person[str]}")
