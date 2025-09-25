@@ -17,14 +17,15 @@ def main():
     # TODO: Read DNA sequence file into a variable
     dna = 0
     with open(sys.argv[2]) as file:
-        read(file)
+        dna = file.read()
 
     # TODO: Find longest match of each STR in DNA sequence
     matches = []
     for str in db:
         if str != db[0]:
+            for key in str[]
             new_str = longest_match(dna, str)
-            print(f"dna{dna} str{str} new str{new_str}")
+            print(f"str{str} new str{new_str}")
             matches.append(new_str)
 
     print(f"{matches}")
