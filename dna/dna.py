@@ -17,7 +17,9 @@ def main():
         dna = csv.DictReader(file)
 
     # TODO: Find longest match of each STR in DNA sequence
-    for str in db.OrderedDict
+    for row in db:
+        if row == 0:
+            
 
     # TODO: Check database for matching profiles
 
