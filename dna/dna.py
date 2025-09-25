@@ -35,8 +35,8 @@ def main():
     match = 0
     for person in db:
         index = 0
+        matching = True
         for strs in person:
-            matching = True
             if strs != "name" and matching:
                 if person[strs] != matches[index]:
                     matching = False
