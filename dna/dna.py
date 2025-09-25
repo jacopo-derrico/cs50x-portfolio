@@ -38,13 +38,13 @@ def main():
         matching = True
         for strs in person:
             if strs != "name" and matching:
+                print(f"i: {index} str: {person[strs]} mstr: {matches[index]} {len(matches)-1}")
                 if index == len(matches)-1:
                     match = person['name']
                     break
                 elif person[strs] == matches[index]:
                     index += 1
                     print(f"index: {index}")
-                    print(f"i: {index} str: {person[strs]} mstr: {matches[index]} {len(matches)-1}")
                 else:
                     matching = False
                     index = 0
