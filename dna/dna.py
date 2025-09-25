@@ -21,9 +21,9 @@ def main():
 
     # TODO: Find longest match of each STR in DNA sequence
     matches = []
-    for str in db:
-        if str != db[0]:
-            for key in str[]
+    for person in db:
+        if person != db[0]:
+            for str in str[]
             new_str = longest_match(dna, str)
             print(f"str{str} new str{new_str}")
             matches.append(new_str)
