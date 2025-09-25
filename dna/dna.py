@@ -32,6 +32,7 @@ def main():
     print(f"{matches}")
 
     # TODO: Check database for matching profiles
+    match = 0
     for person in db:
         index = 0
         matching = True
@@ -42,9 +43,9 @@ def main():
                 index += 1
                 print(f"i: {index} str: {person[strs]} mstr{matches[index]}")
                 if index == len(matches):
-                    print(f"person['name']")
+                    match = person['name']
                     break
-    print(f"No matches")
+    print(f"{match}")
 
 
     return
