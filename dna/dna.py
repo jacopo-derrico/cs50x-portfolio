@@ -17,10 +17,13 @@ def main():
         dna = csv.DictReader(file)
 
     # TODO: Find longest match of each STR in DNA sequence
+    matches = []
     for str in db.fieldnames:
         if str > 0:
-            
+            new_str = longest_match(dna, str)
+            matches += new_str
 
+    print(f"{matches}")
 
     # TODO: Check database for matching profiles
 
