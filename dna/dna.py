@@ -32,8 +32,8 @@ def main():
 
     # TODO: Check database for matching profiles
     for person in db:
-        matching = True
         index = 0
+        matching = True
         for strs in person:
             if strs != "name" and matching:
                 if person[strs] == matches[index]:
