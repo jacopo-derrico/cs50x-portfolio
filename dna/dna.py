@@ -9,13 +9,13 @@ def main():
         return print("Provide database and sequence")
 
     # TODO: Read database file into a variable
-    dict(db)
+    db = dict()
     with open(sys.argv[1]) as file:
         for row in csv.DictReader(file):
             db.append(row)
 
     # TODO: Read DNA sequence file into a variable
-    dna = []
+    dna = dict()
     with open(sys.argv[2]) as file:
         for row in csv.DictReader(file):
             dna.append(row)
