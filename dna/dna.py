@@ -35,14 +35,14 @@ def main():
     match = 0
     for person in db:
         index = 0
-        matching = True
         for strs in person:
+            matching = True
             if strs != "name" and matching:
                 if person[strs] != matches[index]:
                     matching = False
                 print(f"i: {index} str: {person[strs]} mstr{matches[index]} {len(matches)}")
                 index += 1
-                if index == len(matches):
+                if index == len(matches)-1:
                     match = person['name']
                     break
     print(f"{match}")
