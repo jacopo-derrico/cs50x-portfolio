@@ -31,11 +31,14 @@ def main():
     print(f"{matches}")
 
     # TODO: Check database for matching profiles
+    matching = True
     for person in db:
-        matching = True
+        index = 0
         for str in person:
+            index += 1
             if str != "name":
-                if person[str] == matches[str[index]]
+                if person[str] != matches[str[index]]:
+                    matching = False
 
 
                 print(f"str: {person[str]}")
