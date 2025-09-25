@@ -24,13 +24,15 @@ def main():
     for person in db:
         if person != db[0]:
             for str in person:
-            new_str = longest_match(dna, str)
-            print(f"person{person} str{str} new str{new_str}")
-            matches.append(new_str)
+                if str != "name":
+                    new_str = longest_match(dna, str)
+                    print(f"person{person} str{str} new str{new_str}")
+                    matches.append(new_str)
 
     print(f"{matches}")
 
     # TODO: Check database for matching profiles
+    
 
     return
 
