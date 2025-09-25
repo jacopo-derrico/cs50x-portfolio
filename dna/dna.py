@@ -42,11 +42,11 @@ def main():
                 if index == len(matches)-1:
                     match = person['name']
                     break
-                elif person[strs] != matches[index]:
-                    matching = False
-                else:
+                elif person[strs] == matches[index]:
                     index += 1
                     print(f"index: {index}")
+                else:
+                    matching = False
 
     print(f"{match}")
 
