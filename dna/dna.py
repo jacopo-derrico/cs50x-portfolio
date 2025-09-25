@@ -40,8 +40,8 @@ def main():
                     matching = False
                 index += 1
 
-
-                print(f"str: {person[str]} mstr{matches[index]}")
+                print(f"str: {person[strs]} mstr{matches[index]}")
+            print(f"{person[name]}")
 
     return
 
