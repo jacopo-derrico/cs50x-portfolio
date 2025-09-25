@@ -23,7 +23,7 @@ def main():
     # TODO: Find longest match of each STR in DNA sequence
     matches = []
     for str in db:
-        if str > 0:
+        if str != db:
             new_str = longest_match(dna, str)
             matches += new_str
 
