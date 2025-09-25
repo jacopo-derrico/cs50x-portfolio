@@ -27,6 +27,7 @@ def main():
                 if str != "name":
                     new_str = longest_match(dna, str)
                     matches.append(new_str)
+                
 
     print(f"{matches}")
 
