@@ -34,10 +34,10 @@ def main():
     matching = True
     for person in db:
         index = 0
-        for str in person:
+        for strs in person:
             index += 1
-            if str != "name":
-                if person[str] != matches[str[index]]:
+            if strs != "name":
+                if person[strs] != matches[strs[index]]:
                     matching = False
 
 
