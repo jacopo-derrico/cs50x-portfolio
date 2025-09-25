@@ -12,12 +12,13 @@ def main():
     db = []
     with open(sys.argv[1]) as file:
         for row in csv.DictReader(file):
-            db += row
+            db.append(row)
 
     # TODO: Read DNA sequence file into a variable
-    dna = 0
+    dna = []
     with open(sys.argv[2]) as file:
-        dna = csv.DictReader(file)
+        for row in csv.DictReader(file):
+            dna.append(row)
 
     # TODO: Find longest match of each STR in DNA sequence
     matches = []
