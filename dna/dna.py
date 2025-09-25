@@ -34,9 +34,9 @@ def main():
     for person in db:
         for str in person:
             if str != "name":
-                
 
-                print(f"person{person} str{str}")
+
+                print(f"str{str.value}")
 
     return
 
