@@ -25,7 +25,7 @@ def main():
     for str in db:
         if str != db[0]:
             new_str = longest_match(dna, str)
-            print(f"dna{}")
+            print(f"dna{dna} str{str} new str{new_str}")
             matches.append(new_str)
 
     print(f"{matches}")
