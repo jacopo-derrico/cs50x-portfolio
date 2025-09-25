@@ -36,7 +36,7 @@ def main():
             if str != "name":
 
 
-                print(f"person: {person} str: {person[str]}")
+                print(f"str: {person[str]}")
 
     return
 
