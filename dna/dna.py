@@ -33,8 +33,8 @@ def main():
 
     # TODO: Check database for matching profiles
     match = 0
+    index = 0
     for person in db:
-        index = 0
         for strs in person:
             matching = True
             if strs != "name" and matching:
