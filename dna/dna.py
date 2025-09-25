@@ -33,16 +33,15 @@ def main():
 
     # TODO: Check database for matching profiles
     match = 0
-    index = 0
     for person in db:
+        index = 0
         for strs in person:
             matching = True
             if strs != "name" and matching:
                 if person[strs] != matches[index]:
                     matching = False
-                    index = 0
-                index += 1
                 print(f"i: {index} str: {person[strs]} mstr: {matches[index]} {len(matches)}")
+                index += 1
                 if index == len(matches)-1:
                     match = person['name']
                     break
