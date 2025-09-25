@@ -28,28 +28,24 @@ def main():
                     new_str = longest_match(dna, str)
                     matches.append(new_str)
 
-
-    print(f"{matches}")
-
     # TODO: Check database for matching profiles
     match = 0
     for person in db:
         index = 0
         matching = True
+        # iterate through STRs
         for strs in person:
             if strs != "name" and matching:
-                print(f"i: {index} str: {person[strs]} mstr: {matches[index]} {len(matches)-1}")
-                if index == len(matches)-1:
+                if index == len(matches)-1 and int(person[strs]) == int(matches[index]):
                     match = person['name']
                     break
                 elif int(person[strs]) == int(matches[index]):
                     index += 1
-                    print(f"index: {index}")
                 else:
                     matching = False
                     index = 0
-                print(f"index: {index}")
 
+    # print result
     if match != 0:
         print(f"{match}")
     else:
