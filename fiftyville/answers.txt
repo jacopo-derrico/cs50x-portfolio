@@ -89,9 +89,12 @@ flights from Fiftyville on 29/07 for people that used ATM oon 28/7 morning
 
 people.name > people.
 
-SELECT name FROM people
-WHERE id IN
+SELECT name FROM people AS p
+JOIN phone_calls AS ph ON p.phone_number = ph.caller
+WHERE p.id IN
 (SELECT person_id FROM bank_accounts WHERE account_number IN
 (SELECT account_number FROM atm_transactions WHERE year = 2024 AND month = 7 AND day = 28 AND atm_location = 'Leggett Street'))
-AND SELECT caller, receiver, name FROM phone_calls AS numbers JOIN people AS names ON numbers.receiver = names.phone_number WHERE caller IN (SELECT phone_number FROM people WHERE id IN (SELECT person_id FROM bank_accounts WHERE account_number IN (SELECT account_number FROM atm_transactions WHERE year = 2024 AND month = 7 AND day = 28 AND atm_location = 'Leggett Street'))) AND year = 2024 AND month = 7 AND day = 28;
-;
+AND caller IN (SELECT phone_number FROM people WHERE id IN
+(SELECT person_id FROM bank_accounts WHERE account_number IN
+(SELECT account_number FROM atm_transactions WHERE year = 2024 AND month = 7 AND day = 28 AND atm_location = 'Leggett Street')))
+AND year = 2024 AND month = 7 AND day = 28;
