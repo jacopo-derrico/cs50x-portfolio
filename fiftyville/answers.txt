@@ -98,5 +98,5 @@ WHERE p.id IN
 AND caller IN (SELECT phone_number FROM people WHERE id IN
 (SELECT person_id FROM bank_accounts WHERE account_number IN
 (SELECT account_number FROM atm_transactions WHERE year = 2024 AND month = 7 AND day = 28 AND atm_location = 'Leggett Street')))
-AND ph.year = 2024 AND ph.month = 7 AND ph.day = 28
+AND ph.year = 2024 AND ph.month = 7 AND ph.day = 28 AND ph.duration < 60
 AND park.year = 2024 AND park.month = 7 AND park.day = 28 AND park.hour = 10 AND park.minute >=15 AND park.minute <= 25;
