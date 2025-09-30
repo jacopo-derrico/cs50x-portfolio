@@ -60,3 +60,16 @@ called someone while exiting to book earliest flight next day 29/07
 | (286) 555-6063 | (310) 555-8568 | Angela  |
 | (367) 555-5533 | (704) 555-5790 | Carl    |
 +----------------+----------------+---------+
+
++----------+---------------+---------+
+| activity | license_plate |  name   |
++----------+---------------+---------+
+| exit     | 5P2BI95       | Vanessa |
+| exit     | 94KL13X       | Bruce   |
+| exit     | 6P58WS2       | Barry   |
+| exit     | 4328GD8       | Luca    |
+| exit     | G412CB7       | Sofia   |
+| exit     | L93JTIZ       | Iman    |
+| exit     | 322W7JE       | Diana   |
+| exit     | 0NTHK55       | Kelsey  |
++----------+---------------+---------+
