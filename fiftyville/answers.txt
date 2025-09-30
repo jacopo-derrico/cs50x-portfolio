@@ -91,6 +91,7 @@ flights from Fiftyville on 29/07 for people that used ATM oon 28/7 morning
 
 SELECT name FROM people AS p
 JOIN phone_calls AS ph ON p.phone_number = ph.caller
+JOIN bakery_security_logs AS park ON 
 WHERE p.id IN
 (SELECT person_id FROM bank_accounts WHERE account_number IN
 (SELECT account_number FROM atm_transactions WHERE year = 2024 AND month = 7 AND day = 28 AND atm_location = 'Leggett Street'))
