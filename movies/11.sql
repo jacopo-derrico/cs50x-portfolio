@@ -1,0 +1,1 @@
+SELECT title FROM movies JOIN ratings ON ratings.movie_id = movies.id WHERE id IN (SELECT movie_id FROM stars WHERE person_id IS (SELECT id FROM people WHERE name is 'Chadwick Boseman')) ORDER BY ratings.rating DESC LIMIT 5;

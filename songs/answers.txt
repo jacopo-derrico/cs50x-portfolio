@@ -1,0 +1,16 @@
+Averaging danceability, energy and valence we can see that valence tend to the lower side, so a bit sad or melanchonic (based on Spotify charts).
+So a possible aura could be Blue, in my opinion:
+"Blues are wistful or emotional, and this hue reflects listeners who seek out music to feel their feelings out loud."
+
+SELECT AVG(danceability), AVG(energy), AVG(valence) FROM songs;
++-------------------+-------------+--------------+
+| AVG(danceability) | AVG(energy) | AVG(valence) |
++-------------------+-------------+--------------+
+| 0.71646           | 0.65906     | 0.484443     |
++-------------------+-------------+--------------+
+
+
+This is only based on 3 informatioons, but in my opinion it lacks others like loudness, genre and playlists(if they are listened with other simillar songs or not), all already tracked by Spotify.
+Another thing useful to track could be when these songs are listened too, different moments of the day or the year could totally change how the aura is defined.
+Like in the gym we could listen different things then when working/studying or when we are going to sleep and we want to relax. Also seasons can affect the calculations, like christmas songs could be listened a lot only because it is christmas but they do not vary much in mood.
+I guess I would divided by seasons and then show it at the end of the year how the year changeed.
