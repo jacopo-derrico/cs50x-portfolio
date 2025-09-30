@@ -88,7 +88,7 @@ flights from Fiftyville on 29/07 for people that used ATM on 28/7 morning
 
 
 
-SELECT DISTINCT name FROM people AS p
+SELECT DISTINCT name  FROM people AS p
 JOIN phone_calls AS ph ON p.phone_number = ph.caller
 JOIN bakery_security_logs AS park ON p.license_plate = park.license_plate
 WHERE p.id IN
