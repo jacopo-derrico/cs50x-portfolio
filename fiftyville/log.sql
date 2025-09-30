@@ -14,7 +14,7 @@ SELECT activity, plate.license_plate, name FROM bakery_security_logs AS plate JO
 -- look who called who + both names of caller and receiver on that day
 SELECT callNames.name AS 'name calling',  recNames.name AS 'name receiving' FROM phone_calls AS numbers JOIN people AS callNames ON numbers.caller = callNames.phone_number JOIN people AS recNames ON numbers.receiver = recNames.phone_number WHERE caller IN (SELECT phone_number FROM people WHERE id IN (SELECT person_id FROM bank_accounts WHERE account_number IN (SELECT account_number FROM atm_transactions WHERE year = 2024 AND month = 7 AND day = 28 AND atm_location = 'Leggett Street'))) AND year = 2024 AND month = 7 AND day = 28;
 -- check flights departure and arrival from people that used ATM in the morning
-SELECT p.name, air.full_name AS dep, air.city AS dep, air2.full_name AS arr, air2.city AS arr FROM people AS p
+SELECT p.name, air.full_name AS dep, air.city AS dep, f.hour, f.minute, f.second, air2.full_name AS arr, air2.city AS arr FROM people AS p
 JOIN passengers AS pass ON p.passport_number = pass.passport_number
 JOIN flights AS f ON pass.flight_id = f.id
 JOIN airports AS air ON f.origin_airport_id = air.id
