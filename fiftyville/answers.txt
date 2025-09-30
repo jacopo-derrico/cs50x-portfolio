@@ -88,3 +88,7 @@ flights from Fiftyville on 29/07 for people that used ATM oon 28/7 morning
 +--------+-----------------------------+------------+-----------------------------+---------------+
 
 people.name > people.
+
+SELECT * FROM people WHERE id IN
+(SELECT person_id FROM bank_accounts WHERE account_number IN
+(SELECT account_number FROM atm_transactions WHERE year = 2024 AND month = 7 AND day = 28 AND atm_location = 'Leggett Street'));
