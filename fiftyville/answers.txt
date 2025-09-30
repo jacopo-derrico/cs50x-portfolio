@@ -75,7 +75,7 @@ called someone while exiting to book earliest flight next day 29/07
 | exit     | 0NTHK55       | Kelsey  |
 +----------+---------------+---------+
 
-flights from Fiftyville on 29/07 for people that used ATM oon 28/7 morning
+flights from Fiftyville on 29/07 for people that used ATM on 28/7 morning
 +--------+-----------------------------+------------+-----------------------------+---------------+
 |  name  |             dep             |    dep     |             arr             |      arr      |
 +--------+-----------------------------+------------+-----------------------------+---------------+
