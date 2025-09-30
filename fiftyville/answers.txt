@@ -73,15 +73,16 @@ called someone while exiting to book earliest flight next day 29/07
 | exit     | L93JTIZ       | Iman    |
 | exit     | 322W7JE       | Diana   |
 | exit     | 0NTHK55       | Kelsey  |
-+----------+---------------+---------+
++----------+---------------+-------
 
-people.name > people.passport_number => passengers.passport_number > flight_id => flights.id >YMD HM
-
-SELECT p.name, air.full_name AS dep, air.city AS dep, air2.full_name AS arr, air2.city AS arr FROM people AS p
-JOIN passengers AS pass ON p.passport_number = pass.passport_number
-JOIN flights AS f ON pass.flight_id = f.id
-JOIN airports AS air ON f.origin_airport_id = air.id
-JOIN airports AS air2 ON f.destination_airport_id = air2.id
-WHERE p.id IN (SELECT id FROM people WHERE id IN (SELECT person_id FROM bank_accounts WHERE account_number IN (SELECT account_number FROM atm_transactions WHERE year = 2024 AND month = 7 AND day = 28 AND atm_location = 'Leggett Street')))
-AND air.city = 'Fiftyville'
-AND f.year = 2024 AND f.month = 7 AND f.day = 29;
+flights from Fiftyville on 29/07 for people that used ATM oon 28/7 morning
++--------+-----------------------------+------------+-----------------------------+---------------+
+|  name  |             dep             |    dep     |             arr             |      arr      |
++--------+-----------------------------+------------+-----------------------------+---------------+
+| Diana  | Fiftyville Regional Airport | Fiftyville | Logan International Airport | Boston        |
+| Bruce  | Fiftyville Regional Airport | Fiftyville | LaGuardia Airport           | New York City |
+| Taylor | Fiftyville Regional Airport | Fiftyville | LaGuardia Airport           | New York City |
+| Kenny  | Fiftyville Regional Airport | Fiftyville | LaGuardia Airport           | New York City |
+| Luca   | Fiftyville Regional Airport | Fiftyville | LaGuardia Airport           | New York City |
+| Brooke | Fiftyville Regional Airport | Fiftyville | Tokyo International Airport | Tokyo         |
++--------+-----------------------------+------------+-----------------------------+---------------+
