@@ -82,3 +82,4 @@ JOIN flights AS f ON pass.flight_id = f.id
 JOIN airports AS air ON f.origin_airport_id = air.id
 JOIN airports AS air2 ON f.destination_airport_id = air2.id
 WHERE p.id IN (SELECT id FROM people WHERE id IN (SELECT person_id FROM bank_accounts WHERE account_number IN (SELECT account_number FROM atm_transactions WHERE year = 2024 AND month = 7 AND day = 28 AND atm_location = 'Leggett Street')))
+AND f.month = 7 AND f.day = 29;
