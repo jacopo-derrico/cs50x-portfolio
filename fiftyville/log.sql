@@ -1,6 +1,8 @@
 -- Keep a log of any SQL queries you execute as you solve the mystery.
 -- look for description
 SELECT description FROM crime_scene_reports WHERE year = 2024 AND month = 7 AND day = 28 AND street = 'Humphrey Street';
+-- check transcript
+SELECT transcript FROM interviews WHERE year = 2024 AND month = 7 AND day = 28;
 -- check who used ATM that day in Leggett Street
 SELECT * FROM people WHERE id IN (SELECT person_id FROM bank_accounts WHERE account_number IN (SELECT account_number FROM atm_transactions WHERE year = 2024 AND month = 7 AND day = 28 AND atm_location = 'Leggett Street'));
 -- look who called who + name of receiver on that day
