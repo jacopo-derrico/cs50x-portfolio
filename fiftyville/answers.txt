@@ -16,6 +16,7 @@ The ACCOMPLICE is:
 | exit     | 322W7JE       | Diana   |
 | exit     | 0NTHK55       | Kelsey  |
 +----------+---------------+---------+
+
 ATM in Leggett Street that morning
 +----------------+----------------+------------------+--------+
 | account_number |  atm_location  | transaction_type | amount |
@@ -30,8 +31,8 @@ ATM in Leggett Street that morning
 | 81061156       | Leggett Street | withdraw         | 30     |
 | 26013199       | Leggett Street | withdraw         | 35     |
 +----------------+----------------+------------------+--------+
-called someone while exiting to book earliest flight next day 29/07
 
+called someone while exiting to book earliest flight next day 29/07
 +--------+---------+----------------+-----------------+---------------+
 |   id   |  name   |  phone_number  | passport_number | license_plate |
 +--------+---------+----------------+-----------------+---------------+
@@ -76,10 +77,10 @@ called someone while exiting to book earliest flight next day 29/07
 
 people.name > people.passport_number => passengers.passport_number > flight_id => flights.id >YMD HM
 
-SELECT p.name, air.full_name, air.city FROM people AS p
+SELECT p.name, air.full_name AS dep, air.city AS dep, air2.full_name AS arr, air2.city AS arr FROM people AS p
 JOIN passengers AS pass ON p.passport_number = pass.passport_number
 JOIN flights AS f ON pass.flight_id = f.id
 JOIN airports AS air ON f.origin_airport_id = air.id
 JOIN airports AS air2 ON f.destination_airport_id = air2.id
-WHERE p.id IN (SELECT id FROM people WHERE id IN (SELECT person_id FROM bank_accounts WHERE account_number IN (SELECT account_number FROM atm_transactions WHERE year = 2024 AND month = 7 AND day = 28 AND atm_location = 'Leggett Street')))
-AND f.month = 7 AND f.day = 29;
+WHERE p.id IN (SELECT id FROM people WHERE id IN (SELECT person_id FROM bank_accounts WHERE account_number IN (SELECT account_number FROM atm_transactions WHERE year = 2024 AND month = 7 AND day = 28 AND atm_location = 'Leggett Street')));
+AND 
