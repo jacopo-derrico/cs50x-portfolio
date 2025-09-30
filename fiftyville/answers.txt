@@ -75,4 +75,4 @@ called someone while exiting to book earliest flight next day 29/07
 +----------+---------------+---------+
 
 people.name > people.passport_number => passengers.passport_number > flight_id => flights.id >YMD HM
-SELECT name, air.origin_airport_id, air.destination_airport_id FROM people 
+SELECT name, air.full_name, air.city FROM people AS p JOIN flights AS f ON JOIN airports AS air ON
