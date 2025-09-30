@@ -1,0 +1,91 @@
+1015 theft at bakery 3 witnesses
+1015-1025 took car from bakery parking lot
++----------+---------------+---------+
+| activity | license_plate |  name   |
++----------+---------------+---------+
+| exit     | 5P2BI95       | Vanessa |
+| exit     | 94KL13X       | Bruce   |
+| exit     | 6P58WS2       | Barry   |
+| exit     | 4328GD8       | Luca    |
+| exit     | G412CB7       | Sofia   |
+| exit     | L93JTIZ       | Iman    |
+| exit     | 322W7JE       | Diana   |
+| exit     | 0NTHK55       | Kelsey  |
++----------+---------------+---------+
+
+ATM in Leggett Street that morning
++----------------+----------------+------------------+--------+
+| account_number |  atm_location  | transaction_type | amount |
++----------------+----------------+------------------+--------+
+| 28500762       | Leggett Street | withdraw         | 48     |
+| 28296815       | Leggett Street | withdraw         | 20     |
+| 76054385       | Leggett Street | withdraw         | 60     |
+| 49610011       | Leggett Street | withdraw         | 50     |
+| 16153065       | Leggett Street | withdraw         | 80     |
+| 86363979       | Leggett Street | deposit          | 10     |
+| 25506511       | Leggett Street | withdraw         | 20     |
+| 81061156       | Leggett Street | withdraw         | 30     |
+| 26013199       | Leggett Street | withdraw         | 35     |
++----------------+----------------+------------------+--------+
++--------+---------+----------------+-----------------+---------------+
+|   id   |  name   |  phone_number  | passport_number | license_plate |
++--------+---------+----------------+-----------------+---------------+
+| 395717 | Kenny   | (826) 555-1652 | 9878712108      | 30G67EN       |
+| 396669 | Iman    | (829) 555-5269 | 7049073643      | L93JTIZ       | x
+| 438727 | Benista | (338) 555-6650 | 9586786673      | 8X428L0       | x
+| 449774 | Taylor  | (286) 555-6063 | 1988161715      | 1106N58       |
+| 458378 | Brooke  | (122) 555-4581 | 4408372428      | QX4YZN3       |
+| 467400 | Luca    | (389) 555-5198 | 8496433585      | 4328GD8       | x
+| 514354 | Diana   | (770) 555-1861 | 3592750733      | 322W7JE       |
+| 686048 | Bruce   | (367) 555-5533 | 5773159633      | 94KL13X       |
+| 948985 | Kaelyn  | (098) 555-1164 | 8304650265      | I449449       | x
++--------+---------+----------------+-----------------+---------------+
+
+called someone while exiting to book earliest flight next day 29/07
++--------------+----------------+
+| name calling | name receiving |
++--------------+----------------+
+| Bruce        | Robin          |
+| Bruce        | Deborah        |
+| Bruce        | Gregory        |
+| Taylor       | James          |
+| Diana        | Philip         |
+| Brooke       | Brenda         |
+| Kenny        | Doris          |
+| Benista  x    | Anna           |
+| Taylor       | Angela         |
+| Bruce        | Carl           |
++--------------+----------------+
+
++----------+---------------+---------+
+| activity | license_plate |  name   |
++----------+---------------+---------+
+| exit     | 5P2BI95       | Vanessa |
+| exit     | 94KL13X       | Bruce   |
+| exit     | 6P58WS2       | Barry   |
+| exit     | 4328GD8       | Luca    |
+| exit     | G412CB7       | Sofia   |
+| exit     | L93JTIZ       | Iman    |
+| exit     | 322W7JE       | Diana   |
+| exit     | 0NTHK55       | Kelsey  |
++----------+---------------+---------+
+
+flights from Fiftyville on 29/07 for people that used ATM on 28/7 morning
++--------+-----------------------------+------------+------+--------+-----------------------------+---------------+
+|  name  |             dep             |    dep     | hour | minute |             arr             |      arr      |
++--------+-----------------------------+------------+------+--------+-----------------------------+---------------+
+| Diana  | Fiftyville Regional Airport | Fiftyville | 16   | 0      | Logan International Airport | Boston        |
+| Bruce  | Fiftyville Regional Airport | Fiftyville | 8    | 20     | LaGuardia Airport           | New York City | ooo
+| Taylor | Fiftyville Regional Airport | Fiftyville | 8    | 20     | LaGuardia Airport           | New York City |
+| Kenny  | Fiftyville Regional Airport | Fiftyville | 8    | 20     | LaGuardia Airport           | New York City |
+| Luca   | Fiftyville Regional Airport | Fiftyville | 8    | 20     | LaGuardia Airport           | New York City |
+| Brooke | Fiftyville Regional Airport | Fiftyville | 15   | 20     | Tokyo International Airport | Tokyo         |
++--------+-----------------------------+------------+------+--------+-----------------------------+---------------+
+
+intersect people with phone calls, license plate and ATM transaction to narrow list
++-------+
+| name  |
++-------+
+| Diana |
+| Bruce |ooo
++-------+
