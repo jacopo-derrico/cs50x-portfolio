@@ -75,4 +75,9 @@ called someone while exiting to book earliest flight next day 29/07
 +----------+---------------+---------+
 
 people.name > people.passport_number => passengers.passport_number > flight_id => flights.id >YMD HM
-SELECT name, air.full_name, air.city FROM people AS p JOIN flights AS f ON JOIN airports AS air ON
+SELECT p.name, air.full_name, air.city FROM people AS p
+JOIN passengers AS pass ON p.passport_number = pass.passport_number
+JOIN flights AS f ON pass.flight_id = f.id
+JOIN airports AS air ON f.origin_airport_id = air.id
+JOIN airports AS air2 ON f.destination_airport_id = air2.id
+WHERE 
