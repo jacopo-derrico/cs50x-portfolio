@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+        <script>
+            // TODO: Add code to check answers to questions
+            document.addEventListener('DOMContentLoaded', function(){
+                let buttons = document.querySelectorAll('.buttons');
+                let result1 = document.getElementById('result1');
+
+
+                for(let i = 0; i < buttons.length; i++) {
+                    buttons[i].addEventListener('click', function(){
+                        if(buttons[i].innerHTML == "CSS"){
+                            result1.innerHTML = "Correct!";
+                            buttons[i].classList.add("correct");
+                        } else {
+                            result1.innerHTML = "Incorrect";
+                            buttons[i].classList.add("incorrect");
+                        }
+                    })
+                }
+
+                let result2 = document.getElementById('result2');
+                let q2button = document.querySelector('.q2');
+
+                q2button.addEventListener('click', check2);
+
+                function check2() {
+                    let q2input = document.querySelector('#q2input');
+                    if(q2input.value == ";" || q2input.value == "semicolon"){
+                        result2.innerHTML = "Correct!";
+                        q2input.classList.add("correct2");
+                    } else {
+                        result2.innerHTML = "Incorrect";
+                        q2input.classList.add("incorrect2");
+                    }
+                }
+            })
+
+        </script>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Part 1: Multiple Choice </h2>
+                <hr>
+                <!-- TODO: Add multiple choice question here -->
+                 <h3>Which one is not a programminng language</h3>
+                 <button class="buttons">JavaScript</button>
+                 <button class="buttons">Python</button>
+                 <button class="buttons">CSS</button>
+                 <button class="buttons">C</button>
+                 <p id="result1"></p>
+            </div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+                <!-- TODO: Add free response question here -->
+                 <h3>Which symbol is fundamental in C, not needed in Python but suggested in JavaScript?</h3>
+                 <form onsubmit="return false;">
+                     <input autofocus id="q2input" type="text">
+                     <button class="q2" type="submit">Check Answer</button>
+                 </form>
+                 <p id="result2"></p>
+            </div>
+        </div>
+    </body>
+</html>
