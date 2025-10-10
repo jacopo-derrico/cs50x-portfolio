@@ -1,0 +1,22 @@
+HTML:
+- header
+- nav
+- div
+- a
+- img
+- ul
+- li
+- strong
+- p
+- h1
+- h2
+
+CSS:
+- max-width
+- flex
+- flex-direction
+- font-size
+- margin-inline
+
+JS:
+checks form input in header and customise the Bootstrap modal accordingly, displaying images and texts that are different for each case (in the correct case the image is randomised); Bootsrap is used for the header, an accordion and modal, plus a few premade classes for containers dimensions and margins.
