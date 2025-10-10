@@ -5,7 +5,29 @@
 {% endblock %}
 
 {% block main %}
-    <form action="/quote" method="get">
-        <input name="symbol" placeholder="Insert stock symbol" type="text"
+    <form action="/quote" method="post">
+        <div class="mb-3">
+            <input class="form-control mx-auto w-auto" name="symbol" placeholder="Insert stock symbol" type="text">
+        </div>
+        <button type="submit" class="btn btn-primary">Get a quote</button>
     </form>
+
+    <table>
+        <thead>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Symbol</th>
+        </thead>
+        <tbody>
+            <th>
+                {{ quote.name }}
+            </th>
+            <th>
+                {{ quote.price }}
+            </th>
+            <th>
+                {{ quote.symbol }}
+            </th>
+        </tbody>
+    </table>
 {% endblock %}
