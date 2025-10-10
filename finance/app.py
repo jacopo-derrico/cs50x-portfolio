@@ -124,6 +124,8 @@ def register():
                 return render_template("/")
             except:
                 return apology("Something went wrong :(")
+        else:
+            return apology("Incorrect input")
 
     else:
         return render_template("register.html")
