@@ -119,7 +119,7 @@ def register():
 
         if username and password and password == confirmation:
             try:
-                db.execute("INSERT ")
+                db.execute("INSERT INTO ")
 
     else
         return render_template("register.html")
