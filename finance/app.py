@@ -119,7 +119,7 @@ def register():
 
         if username and password and password == confirmation:
             try:
-                db.execute("INSERT INTO users (username, hash) VALUES(?, ?)", username, password)
+                db.execute("INSERT INTO users (username, hash) VALUES(?, ?)", username, werkzeug.security.generate_password_hash(password, ))
 
                 return render_template("/")
             except:
