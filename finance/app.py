@@ -117,7 +117,9 @@ def register():
         password = request.form.get("password")
         confirmation = request.form.get("confirmation")
 
-        if username and password and confirmation and password == confirmation:
+        if username and password and password == confirmation:
+            try:
+                db.execute("INSERT ")
 
     else
         return render_template("register.html")
