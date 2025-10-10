@@ -35,7 +35,7 @@ def after_request(response):
 @login_required
 def index():
     """Show portfolio of stocks"""
-    user = session["user_id"]
+    user = session.get("user_id")
     return render_template("index.html", user = user)
 
 
