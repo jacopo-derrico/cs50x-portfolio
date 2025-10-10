@@ -37,6 +37,7 @@ def index():
     """Show portfolio of stocks"""
     sessionID = session["user_id"]
     user = db.execute("SELECT * FROM users WHERE id = ?", sessionID)
+    user = user[0]
     return render_template("index.html", user=user)
 
 
