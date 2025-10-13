@@ -52,8 +52,8 @@ def buy():
         quote = lookup(symbol)
 
         # block if no symbol
-        if quote == None:
-            return apology("No such symbol")
+        if quote == None or shares < 1:
+            return apology("No such symbol or non-positive shares")
 
         transaction = quote.price * shares
 
@@ -61,7 +61,7 @@ def buy():
 
         if user_cash > transaction:
             # add buy transaction
-            db.execute(INSERT INTO transactions )
+            db.execute(INSERT INTO transactions (symbol, shares, type, price, user_id) VAUES(?, ?, "Buy", ?, ?), quote.symbol, shares, )
             # subtract money from cash
 
 
