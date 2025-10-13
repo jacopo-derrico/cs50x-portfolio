@@ -48,7 +48,8 @@ def buy():
     """Buy shares of stock"""
     if request.method == "POST":
         symbol = request.form.get("symbol")
-        if
+        if not lookup(symbol):
+            return apology("No such symbol")
 
         quote = lookup(symbol)
 
