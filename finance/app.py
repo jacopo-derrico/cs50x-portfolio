@@ -48,15 +48,20 @@ def buy():
     """Buy shares of stock"""
     if request.method == "POST":
         symbol = request.form.get("symbol")
+        shares = request.form.get("shares")
         quote = lookup(symbol)
+
+        # block if no symbol
         if quote == None:
             return apology("No such symbol")
 
+        transaction = quote.price * shares
+
         user_cash = user[0]["cash"]
 
-        if user_cash > quote.price:
+        if user_cash > transaction:
             # add buy transaction
-            # 
+            # subtract money from cash
 
 
         return render_template("index.html", quote=quote)
