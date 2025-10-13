@@ -61,7 +61,7 @@ def buy():
 
         if user_cash > transaction:
             # add buy transaction
-            db.execute(INSERT INTO transactions (symbol, shares, type, price, user_id) VAUES(?, ?, "Buy", ?, ?), quote.symbol, shares, )
+            db.execute(INSERT INTO transactions (symbol, shares, type, price, user_id) VAUES(?, ?, "Buy", ?, ?), quote.symbol, shares, quote.price, user[0]["id"])
             # subtract money from cash
 
 
