@@ -61,6 +61,7 @@ def buy():
 
         if user_cash > transaction:
             # add buy transaction
+            db.execute(INSERT INTO transactions)
             # subtract money from cash
 
 
