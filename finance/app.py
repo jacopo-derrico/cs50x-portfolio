@@ -52,7 +52,9 @@ def buy():
         if quote == None:
             return apology("No such symbol")
 
-        if quote.
+        user_cash = user[0]["cash"]
+
+        if user_cash > quote.price
 
 
         return render_template("index.html", quote=quote)
