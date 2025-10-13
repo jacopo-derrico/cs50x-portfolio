@@ -68,6 +68,7 @@ def buy():
                 # subtract money from cash
                 new_cash = user_cash - transaction
                 db.execute("UPDATE users SET cash = ? WHERE id = ?", new_cash, user[0]["id"])
+                # add shares to wallet
 
                 return render_template("index.html", quote=quote)
             except:
