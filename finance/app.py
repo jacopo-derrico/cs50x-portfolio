@@ -76,6 +76,9 @@ def buy():
         return render_template("buy.html")
 
 
+    CREATE TABLE transactions (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, symbol TEXT NOT NULL, shares INTEGER UNSIGNED NOT NULL, type TEXT NOT NULL, price INTEGER NOT NULL, user_id INTEGER NOT NULL, FOREIGN KEY(user_id) REFERENCES users(id));
+
+
 @app.route("/history")
 @login_required
 def history():
