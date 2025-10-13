@@ -62,13 +62,17 @@ def buy():
         user_cash = user[0]["cash"]
 
         if user_cash > transaction:
-            # add buy transaction
-            db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VALUES(?, ?, ?, ?, ?)", quote["symbol"], shares, "Buy", quote["price"], user[0]["id"])
-            # subtract money from cash
-            new_cash = user_cash - transaction
-            db.execute("UPDATE users SET cash = ? WHERE id = ?", new_cash, user[0]["id"])
+            try:
+                # add buy transaction
+                db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VALUES(?, ?, ?, ?, ?)", quote["symbol"], shares, "Buy", quote["price"], user[0]["id"])
+                # subtract money from cash
+                new_cash = user_cash - transaction
+                db.execute("UPDATE users SET cash = ? WHERE id = ?", new_cash, user[0]["id"])
 
-            return render_template("index.html", quote=quote)
+                return render_template("index.html", quote=quote)
+            except:
+                return apology("Something went wrong :(")
+
         else:
             return apology("Not enough cash")
 
