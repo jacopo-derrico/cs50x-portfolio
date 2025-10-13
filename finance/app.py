@@ -54,7 +54,9 @@ def buy():
 
         user_cash = user[0]["cash"]
 
-        if user_cash > quote.price
+        if user_cash > quote.price:
+            # add buy transaction
+            # 
 
 
         return render_template("index.html", quote=quote)
