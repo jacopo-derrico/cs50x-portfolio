@@ -38,7 +38,8 @@ def index():
     sessionID = session["user_id"]
     user = db.execute("SELECT * FROM users WHERE id = ?", sessionID)
     user = user[0]
-    return render_template("index.html", user=user)
+    user_cash = usd(user.cash)
+    return render_template("index.html", user=user, user_cash)
 
 
 @app.route("/buy", methods=["GET", "POST"])
