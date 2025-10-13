@@ -64,7 +64,7 @@ def buy():
             db.execute(INSERT INTO transactions (symbol, shares, type, price, user_id) VAUES(?, ?, "Buy", ?, ?), quote.symbol, shares, quote.price, user[0]["id"])
             # subtract money from cash
             new_cash = user_cash - transaction
-            db.execute(UPDATE users SET cash = new_cash WHERE id = user[0]["id"])
+            db.execute(UPDATE users SET cash = ? WHERE id = user[0]["id"], new_cash)
 
             return render_template("index.html", quote=quote)
         else:
