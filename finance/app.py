@@ -52,16 +52,18 @@ def buy():
         quote = lookup(symbol)
 
         # block if no symbol
-        if quote == None or shares < 1:
+        if quote == None or int(shares) < 1:
             return apology("No such symbol or non-positive shares")
 
-        transaction = quote.price * shares
+        transaction = quote["price"] * int(shares)
 
+        sessionID = session["user_id"]
+        user = db.execute("SELECT id, cash FROM users WHERE id = ?", sessionID)
         user_cash = user[0]["cash"]
 
         if user_cash > transaction:
             # add buy transaction
-            db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VAUES(?, ?, ?, ?, ?)", quote.symbol, shares, "Buy", quote.price, user[0]["id"])
+            db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VALUES(?, ?, ?, ?, ?)", quote["symbol"], shares, "Buy", quote["price"], user[0]["id"])
             # subtract money from cash
             new_cash = user_cash - transaction
             db.execute("UPDATE users SET cash = ? WHERE id = ?", new_cash, user[0]["id"])
