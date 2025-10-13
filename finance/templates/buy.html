@@ -12,25 +12,6 @@
         <div class="mb-3">
             <input class="form-control mx-auto w-auto" name="shares" placeholder="How many shares?" type="number">
         </div>
-        <button type="submit" class="btn btn-primary">Get a quote</button>
+        <button type="submit" class="btn btn-primary">Buy shares</button>
     </form>
-
-    <table>
-        <thead>
-            <th>Name</th>
-            <th>Price</th>
-            <th>Symbol</th>
-        </thead>
-        <tbody>
-            <th>
-                {{ quote.name }}
-            </th>
-            <th>
-                {{ quote.price }}
-            </th>
-            <th>
-                {{ quote.symbol }}
-            </th>
-        </tbody>
-    </table>
 {% endblock %}
