@@ -39,6 +39,8 @@ def index():
     user = db.execute("SELECT * FROM users WHERE id = ?", sessionID)
     user = user[0]
     user_cash = usd(user["cash"])
+
+    wallet = db.execute("SELECT * FROM wallet WHERE user_id = ?", )
     return render_template("index.html", user=user, user_cash=user_cash)
 
 
