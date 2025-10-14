@@ -64,13 +64,15 @@ def buy():
         if user_cash > transaction:
             try:
                 # add buy transaction
-                db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VALUES(?, ?, ?, ?, ?)", quote["symbol"], shares, "Buy", quote["price"], user[0]["id"])
+                db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VALUES(?, ?, ?, ?, ?)", quote["symbol"], int(shares), "Buy", quote["price"], user[0]["id"])
                 # subtract money from cash
                 new_cash = user_cash - transaction
                 db.execute("UPDATE users SET cash = ? WHERE id = ?", new_cash, user[0]["id"])
                 # add shares to wallet
+                db.execute("INSERT INTO wallet (symbol, shares, user_id) VALUES(?, ?, ?)", quote["symbol"], int(shares), user[0]["id"])
 
-                return render_template("index.html", quote=quote)
+                return redirect("/")
+
             except:
                 return apology("Something went wrong :(")
 
@@ -79,6 +81,7 @@ def buy():
 
     else:
         return render_template("buy.html")
+
 
 
 @app.route("/history")
