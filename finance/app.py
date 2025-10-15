@@ -212,16 +212,13 @@ def register():
         password = request.form.get("password")
         confirmation = request.form.get("confirmation")
 
-        already_exist = False
-
         check_username = db.execute("SELECT username FROM users")
 
         for username in check_username:
             if username["username"] == username:
-                already_exist = True
-                break
+                return apology("Username already exist")
 
-        if username and password and password == confirmation and not already_exist:
+        if username and password and password == confirmation:
             try:
                 db.execute("INSERT INTO users (username, hash) VALUES(?, ?)", username, generate_password_hash(password))
 
