@@ -228,25 +228,26 @@ def sell():
         # check if symbol is in wallet
         for stock in user_info:
             if stock['symbol'] == symbol:
-                return has_stocks = True
+                has_stocks = True
 
         # record transactions
         # remove shares from wallet
         # add amount of value to cash
         if has_stocks:
-            try:
-                # add buy transaction
-                db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VALUES(?, ?, ?, ?, ?)", quote["symbol"], int(shares), "Buy", quote["price"], user[0]["id"])
-                # subtract money from cash
-                new_cash = user_cash - transaction
-                db.execute("UPDATE users SET cash = ? WHERE id = ?", new_cash, user[0]["id"])
-                # add shares to wallet
-                db.execute("INSERT INTO wallet (symbol, shares, user_id) VALUES(?, ?, ?)", quote["symbol"], int(shares), user[0]["id"])
+            # retrieve entries with symbol
 
-                return redirect("/")
+            # loop to remove them and keep track of the amount removed, until amount is 0
+            # if an entry goes to 0 remove from wallet
 
-            except:
-                return apology("Something went wrong :(")
+            # add sell transaction
+            db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VALUES(?, ?, ?, ?, ?)", quote["symbol"], int(shares), "Buy", quote["price"], user[0]["id"])
+            # add money to cash
+            new_cash = user_cash + sell_value
+            db.execute("UPDATE users SET cash = ? WHERE id = ?", new_cash, sessionID)
+            # add shares to wallet
+            db.execute("INSERT INTO wallet (symbol, shares, user_id) VALUES(?, ?, ?)", quote["symbol"], int(shares), user[0]["id"])
+
+            return redirect("/")
 
         else:
             return apology("You do not own these stocks")
