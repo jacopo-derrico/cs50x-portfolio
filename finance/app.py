@@ -215,8 +215,8 @@ def register():
         check_username = db.execute("SELECT username FROM users")
         print(check_username)
 
-        for username in check_username:
-            if username["username"] == username:
+        for user in check_username:
+            if user["username"] == username:
                 return apology("Username already exist")
 
         if username and password and password == confirmation:
