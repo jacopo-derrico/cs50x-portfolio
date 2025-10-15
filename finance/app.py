@@ -197,6 +197,10 @@ def quote():
     if request.method == "POST":
         symbol = request.form.get("symbol")
 
+        for char in symbol:
+            if char == "-":
+                char = "/"
+
         quote = lookup(symbol)
 
         if quote == None or symbol == "":
