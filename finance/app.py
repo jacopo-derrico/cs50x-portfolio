@@ -134,8 +134,9 @@ def history():
     format_prices = {}
 
     for price in transactions:
+        print(format_prices)
         format_prices.update({
-                formatted: {
+                "formatted": {
                     "price": usd(price["price"])
                 }
             })
