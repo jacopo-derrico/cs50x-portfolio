@@ -91,6 +91,12 @@ def buy():
         shares = request.form.get("shares")
         quote = lookup(symbol)
 
+        # check if it is only an int, not fractional or non-numeric
+        try:
+            int(shares)
+        except:
+            return apology("Non valid shares number")
+
         # block if no symbol
         if quote == None or int(shares) < 1:
             return apology("No such symbol or non-positive shares")
