@@ -31,40 +31,44 @@ def after_request(response):
     return response
 
 
-@app.route("/")
+@app.route("/", methods=["GET", "POST"])
 @login_required
 def index():
     """Show portfolio of stocks"""
     sessionID = session["user_id"]
     user = db.execute("SELECT * FROM users WHERE id = ?", sessionID)
     user = user[0]
-    user_cash = usd(user["cash"])
 
-    # retrieve wallet
-    wallet = db.execute("SELECT *, SUM(shares) as totshares FROM wallet WHERE user_id = ? GROUP BY symbol", sessionID)
+    if request.method == "GET";
+        user_cash = usd(user["cash"])
 
-    # dict of symbols and their single and sum actual values
-    share_prices = {}
+        # retrieve wallet
+        wallet = db.execute("SELECT *, SUM(shares) as totshares FROM wallet WHERE user_id = ? GROUP BY symbol", sessionID)
 
-    # sum of all stock values
-    sum_stocks_value = 0
+        # dict of symbols and their single and sum actual values
+        share_prices = {}
 
-    # update dict
-    for stock in wallet:
-        stock_value = lookup(stock["symbol"])["price"]
-        sum_stocks = stock_value * stock["totshares"]
-        share_prices.update({
-            stock["symbol"]: {
-                "price": usd(stock_value),
-                "sumPrice": usd(sum_stocks)
-            }
-        })
-        sum_stocks_value = sum_stocks_value+sum_stocks
+        # sum of all stock values
+        sum_stocks_value = 0
 
-    # sum cash with stocks values
-    total_cash = usd(sum_stocks_value + user["cash"])
+        # update dict
+        for stock in wallet:
+            stock_value = lookup(stock["symbol"])["price"]
+            sum_stocks = stock_value * stock["totshares"]
+            share_prices.update({
+                stock["symbol"]: {
+                    "price": usd(stock_value),
+                    "sumPrice": usd(sum_stocks)
+                }
+            })
+            sum_stocks_value = sum_stocks_value+sum_stocks
 
-    return render_template("index.html", user=user, user_cash=user_cash, wallet=wallet, prices=share_prices, total_cash=total_cash)
+        # sum cash with stocks values
+        total_cash = usd(sum_stocks_value + user["cash"])
+
+        return render_template("index.html", user=user, user_cash=user_cash, wallet=wallet, prices=share_prices, total_cash=total_cash)
+    else:
+        
 
 
 @app.route("/buy", methods=["GET", "POST"])
