@@ -235,17 +235,15 @@ def sell():
         # add amount of value to cash
         if has_stocks:
             # retrieve entries with symbol
-
+            all_shares = 
             # loop to remove them and keep track of the amount removed, until amount is 0
             # if an entry goes to 0 remove from wallet
 
             # add sell transaction
-            db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VALUES(?, ?, ?, ?, ?)", quote["symbol"], int(shares), "Buy", quote["price"], user[0]["id"])
+            db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VALUES(?, ?, ?, ?, ?)", quote["symbol"], int(shares), "SELL", quote["price"], sessionID)
             # add money to cash
             new_cash = user_cash + sell_value
             db.execute("UPDATE users SET cash = ? WHERE id = ?", new_cash, sessionID)
-            # add shares to wallet
-            db.execute("INSERT INTO wallet (symbol, shares, user_id) VALUES(?, ?, ?)", quote["symbol"], int(shares), user[0]["id"])
 
             return redirect("/")
 
