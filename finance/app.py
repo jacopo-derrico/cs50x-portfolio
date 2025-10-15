@@ -264,6 +264,12 @@ def sell():
         shares = request.form.get("shares")
         quote = lookup(symbol)
 
+        # retrieve entries with symbol
+        enough_shares = db.execute("SELECT SUM(shares) FROM wallet WHERE user_id = ? AND symbol = ?", sessionID, quote["symbol"])
+
+        if enough_shares[0]["SUM(shares)"] < int(shares):
+            return apology("You do not have enough stocks to sell")
+
         # block if no symbol or non positive number or no shares
         if quote == None or int(shares) < 1 or not user_info:
             return apology("No such symbol or non-positive shares")
