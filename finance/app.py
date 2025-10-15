@@ -197,11 +197,9 @@ def quote():
     if request.method == "POST":
         symbol = request.form.get("symbol")
 
-        for char in symbol:
-            if char == "-":
-                char = "/"
+        symbol_check = symbol.replace("-", "/")
 
-        quote = lookup(symbol)
+        quote = lookup(symbol_check)
 
         if quote == None or symbol == "":
             return apology("No such ticker found")
