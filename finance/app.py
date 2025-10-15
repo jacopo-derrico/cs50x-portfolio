@@ -39,7 +39,7 @@ def index():
     user = db.execute("SELECT * FROM users WHERE id = ?", sessionID)
     user = user[0]
 
-    if request.method == "GET";
+    if request.method == "GET":
         user_cash = usd(user["cash"])
 
         # retrieve wallet
@@ -68,7 +68,15 @@ def index():
 
         return render_template("index.html", user=user, user_cash=user_cash, wallet=wallet, prices=share_prices, total_cash=total_cash)
     else:
-        
+        cash = request.form.get("cash")
+
+        if int(cash) > 0:
+            new_cash = int(cash) + int(user[0]["cash"])
+            db.execute("UPDATE users SET cash = ? WHERE id = ?", new_cash, sessionID)
+
+            return redirect("/")
+        else:
+            return apology("Choose positive amount")
 
 
 @app.route("/buy", methods=["GET", "POST"])
