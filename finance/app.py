@@ -217,7 +217,7 @@ def register():
         check_username = db.execute("SELECT username FROM users")
 
         for username in check_username:
-            if username["username"] == username
+            if username["username"] == username:
                 already_exist = True
                 break
 
