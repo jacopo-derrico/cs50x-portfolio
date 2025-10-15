@@ -269,7 +269,7 @@ def sell():
             return apology("No such symbol or non-positive shares")
 
         # retrieve entries with symbol
-        all_shares = db.execute("SELECT id, shares FROM wallet WHERE user_id = ? AND symbol = ?", sessionID, quote["symbol"])
+        all_shares = db.execute("SELECT SUM(shares) FROM wallet WHERE user_id = ? AND symbol = ?", sessionID, quote["symbol"])
 
         if all_shares == NULL:
             return apology("You do not have enough stocks to sell")
