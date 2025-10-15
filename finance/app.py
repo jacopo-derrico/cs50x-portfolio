@@ -230,7 +230,6 @@ def sell():
             if stock['symbol'] == symbol:
                 return has_stocks = True
 
-        # change to if share is present in ids wallet
         # record transactions
         # remove shares from wallet
         # add amount of value to cash
