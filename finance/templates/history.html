@@ -20,10 +20,10 @@
                         {% for transaction in transactions %}
                             <tr>
                                 <td>
-                                    {{ stock.symbol }}
+                                    {{ transaction.symbol }}
                                 </td>
                                 <td>
-                                    {{ stock.totshares }}
+                                    {{ transaction.totshares }}
                                 </td>
                                 <td>
                                     {{ prices[stock.symbol].price }}

@@ -113,7 +113,8 @@ def buy():
 @login_required
 def history():
     """Show history of transactions"""
-    return apology("TODO")
+    sessionID = session["user_id"]
+    transactions = db.execute("SELECT * FROM transactions WHERE id = ?", sessionID)
 
 
 @app.route("/login", methods=["GET", "POST"])
