@@ -240,8 +240,12 @@ def sell():
             # loop to remove them and keep track of the amount removed, until amount is 0
             to_remove = int(shares)
             for share in all_shares:
-                removing = int(share["shares"]) - to_remove
+                # stop if no more shares to sell
+                if to_remove <= 0:
+                    break
+
                 # if an entry goes to 0 remove from wallet
+                removing = int(share["shares"]) - to_remove
                 if removing <= 0:
                     db.execute("DELETE FROM wallet WHERE id = ?", share["id"])
 
