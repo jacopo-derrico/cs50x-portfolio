@@ -213,6 +213,7 @@ def register():
         confirmation = request.form.get("confirmation")
 
         check_username = db.execute("SELECT username FROM users")
+        print(check_username)
 
         for username in check_username:
             if username["username"] == username:
