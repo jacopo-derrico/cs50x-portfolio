@@ -75,8 +75,7 @@ def index():
             db.execute("UPDATE users SET cash = ? WHERE id = ?", new_cash, sessionID)
 
             # update transactions
-            db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VALUES(?, ?, ?, ?, ?)", quote["symbol"], int(shares), "Buy", quote["price"], user[0]["id"])
-
+            db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VALUES(?, ?, ?, ?, ?)", "-", "-", "Buy", cash, user[0]["id"])
 
             return redirect("/")
         else:
