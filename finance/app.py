@@ -222,6 +222,11 @@ def register():
             try:
                 db.execute("INSERT INTO users (username, hash) VALUES(?, ?)", username, generate_password_hash(password))
 
+                # Query database for username
+                rows = db.execute(
+                    "SELECT * FROM users WHERE username = ?", username
+                )
+
                 # Remember which user has logged in
                 session["user_id"] = rows[0]["id"]
 
