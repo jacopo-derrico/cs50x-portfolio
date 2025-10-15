@@ -135,11 +135,7 @@ def history():
 
     for price in transactions:
         print(format_prices)
-        format_prices.update({
-                "formatted": {
-                    "price": usd(price["price"])
-                }
-            })
+        format_prices[price["id"]] = usd(price["price"])
 
     return render_template("history.html", transactions=transactions, formatted=format_prices)
 
