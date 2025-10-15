@@ -40,8 +40,31 @@ def index():
     user = user[0]
     user_cash = usd(user["cash"])
 
-    wallet = db.execute("SELECT * FROM wallet WHERE user_id = ?", )
-    return render_template("index.html", user=user, user_cash=user_cash)
+    # retrieve wallet
+    wallet = db.execute("SELECT *, SUM(shares) as totshares FROM wallet WHERE user_id = ? GROUP BY symbol", sessionID)
+
+    # dict of symbols and their single and sum actual values
+    share_prices = {}
+
+    # sum of all stock values
+    sum_stocks_value = 0
+
+    # update dict
+    for stock in wallet:
+        stock_value = lookup(stock["symbol"])["price"]
+        sum_stocks = stock_value * stock["totshares"]
+        share_prices.update({
+            stock["symbol"]: {
+                "price": usd(stock_value),
+                "sumPrice": usd(sum_stocks)
+            }
+        })
+        sum_stocks_value = sum_stocks_value+sum_stocks
+
+    # sum cash with stocks values
+    total_cash = usd(sum_stocks_value + user["cash"])
+
+    return render_template("index.html", user=user, user_cash=user_cash, wallet=wallet, prices=share_prices, total_cash=total_cash)
 
 
 @app.route("/buy", methods=["GET", "POST"])
@@ -183,4 +206,49 @@ def register():
 @login_required
 def sell():
     """Sell shares of stock"""
-    return apology("TODO")
+
+    sessionID = session["user_id"]
+    user_info = db.execute("SELECT wallet.symbol, users.cash FROM wallet INNER JOIN users ON wallet.user_id = users.id WHERE users.id = ? GROUP BY wallet.symbol", sessionID)
+
+    if request.method == "POST":
+        symbol = request.form.get("symbol")
+        shares = request.form.get("shares")
+        quote = lookup(symbol)
+
+        # block if no symbol or non positive number or no shares
+        if quote == None or int(shares) < 1 or not user_info:
+            return apology("No such symbol or non-positive shares")
+
+        sell_value = quote["price"] * int(shares)
+
+        user_cash = user_info[0]["cash"]
+
+        # check if symbol is in wallet
+        for stock in user_info:
+            if stock['symbol'] == symbol:
+                
+
+        # change to if share is present in ids wallet
+        # record transactions
+        # remove shares from wallet
+        # add amount of value to cash
+        if symbol in user_info.values():
+            try:
+                # add buy transaction
+                db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VALUES(?, ?, ?, ?, ?)", quote["symbol"], int(shares), "Buy", quote["price"], user[0]["id"])
+                # subtract money from cash
+                new_cash = user_cash - transaction
+                db.execute("UPDATE users SET cash = ? WHERE id = ?", new_cash, user[0]["id"])
+                # add shares to wallet
+                db.execute("INSERT INTO wallet (symbol, shares, user_id) VALUES(?, ?, ?)", quote["symbol"], int(shares), user[0]["id"])
+
+                return redirect("/")
+
+            except:
+                return apology("Something went wrong :(")
+
+        else:
+            return apology("Not enough cash")
+
+    else:
+        return render_template("sell.html", user_stocks=user_info)
