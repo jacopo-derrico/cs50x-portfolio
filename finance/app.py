@@ -199,6 +199,8 @@ def quote():
 
         quote = lookup(symbol)
 
+        if quote
+
         return render_template("quote.html", quote=quote)
     elif request.method == "GET":
         return render_template("quote.html")
