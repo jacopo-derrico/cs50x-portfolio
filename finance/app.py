@@ -212,6 +212,8 @@ def register():
         password = request.form.get("password")
         confirmation = request.form.get("confirmation")
 
+        check_username = db.execute("SELECT")
+
         if username and password and password == confirmation:
             try:
                 db.execute("INSERT INTO users (username, hash) VALUES(?, ?)", username, generate_password_hash(password))
