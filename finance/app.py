@@ -116,6 +116,8 @@ def history():
     sessionID = session["user_id"]
     transactions = db.execute("SELECT * FROM transactions WHERE id = ?", sessionID)
 
+    return render_template("sell.html")
+
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -254,7 +256,7 @@ def sell():
                 to_remove = to_remove - share["shares"]
 
             # add sell transaction
-            db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VALUES(?, ?, ?, ?, ?)", quote["symbol"], int(shares), "SELL", quote["price"], sessionID)
+            db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VALUES(?, ?, ?, ?, ?)", quote["symbol"], int(shares), "Sell", quote["price"], sessionID)
             # add money to cash
             new_cash = user_cash + sell_value
             db.execute("UPDATE users SET cash = ? WHERE id = ?", new_cash, sessionID)
