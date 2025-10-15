@@ -21,7 +21,7 @@
                         {% for transaction in transactions %}
                             <tr>
                                 <td>
-                                    <span class="badge {{ 'text-bg-warning' if transaction.type == 'Sell' else 'text-bg-secondary' if transaction.type == 'Deposit' 'text-bg-secondary' else 'text-bg-success'}}">
+                                    <span class="badge {{ 'text-bg-warning' if transaction.type == 'Sell' else 'text-bg-secondary' if transaction.type == 'Deposit' else 'text-bg-success'}}">
                                         {{ transaction.type }}
                                     </span>
                                 </td>
