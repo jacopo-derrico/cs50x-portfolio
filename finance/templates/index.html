@@ -8,13 +8,18 @@
     <div class="container">
         <div class="row">
             <h3 class="col text-start">Hello, {{user.username}}.</h3>
-            <p class="col text-end">
-                <strong>Your cash:</strong>
-                {{user_cash}}
-                <br>
-                <strong>Your total:</strong>
-                {{total_cash}}
-            </p>
+            <div class="col">
+                <p class="text-end">
+                    <strong>Your cash:</strong>
+                    {{user_cash}}
+                    <br>
+                    <strong>Your total:</strong>
+                    {{total_cash}}
+                </p>
+                <form action="/index" method="post">
+                    
+                </form>
+            </div>
         </div>
 
         <div class="row mt-5">
