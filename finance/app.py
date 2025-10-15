@@ -114,9 +114,9 @@ def buy():
 def history():
     """Show history of transactions"""
     sessionID = session["user_id"]
-    transactions = db.execute("SELECT * FROM transactions WHERE id = ?", sessionID)
+    transactions = db.execute("SELECT * FROM transactions WHERE user_id = ?", sessionID)
 
-    return render_template("sell.html")
+    return render_template("history.html", transactions=transactions)
 
 
 @app.route("/login", methods=["GET", "POST"])
