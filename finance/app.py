@@ -230,9 +230,7 @@ def sell():
             if stock['symbol'] == symbol:
                 has_stocks = True
 
-        # record transactions
-        # remove shares from wallet
-        # add amount of value to cash
+        # process selling
         if has_stocks:
             # retrieve entries with symbol
             all_shares = db.execute("SELECT id, shares FROM wallet WHERE user_id = ? AND symbol = ?", sessionID, quote["symbol"])
@@ -244,10 +242,12 @@ def sell():
                 if to_remove <= 0:
                     break
 
-                # if an entry goes to 0 remove from wallet
+                # if an entry goes to 0 remove from wallet else update entry
                 removing = int(share["shares"]) - to_remove
                 if removing <= 0:
                     db.execute("DELETE FROM wallet WHERE id = ?", share["id"])
+                else:
+                    db.execute("UPDATE wallet SET shares = ? WHERE id = ?", removing, share["id"])
 
                 # update share to be sold
                 to_remove = to_remove - share["shares"]
