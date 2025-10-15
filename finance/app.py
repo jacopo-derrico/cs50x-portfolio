@@ -243,7 +243,10 @@ def sell():
                 removing = int(share["shares"]) - to_remove
                 # if an entry goes to 0 remove from wallet
                 if removing <= 0:
-                    db.execute("")
+                    db.execute("DELETE FROM wallet WHERE id = ?", share["id"])
+
+                # update share to be sold
+                to_remove = to_remove - share["shares"]
 
             # add sell transaction
             db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VALUES(?, ?, ?, ?, ?)", quote["symbol"], int(shares), "SELL", quote["price"], sessionID)
