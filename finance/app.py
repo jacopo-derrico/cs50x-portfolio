@@ -222,6 +222,9 @@ def register():
             try:
                 db.execute("INSERT INTO users (username, hash) VALUES(?, ?)", username, generate_password_hash(password))
 
+                # Remember which user has logged in
+                session["user_id"] = rows[0]["id"]
+
                 return redirect("/")
             except:
                 return apology("Something went wrong :(")
