@@ -223,16 +223,18 @@ def sell():
 
         user_cash = user_info[0]["cash"]
 
+        has_stocks = False
+
         # check if symbol is in wallet
         for stock in user_info:
             if stock['symbol'] == symbol:
-                
+                return has_stocks = True
 
         # change to if share is present in ids wallet
         # record transactions
         # remove shares from wallet
         # add amount of value to cash
-        if symbol in user_info.values():
+        if has_stocks:
             try:
                 # add buy transaction
                 db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VALUES(?, ?, ?, ?, ?)", quote["symbol"], int(shares), "Buy", quote["price"], user[0]["id"])
@@ -248,7 +250,7 @@ def sell():
                 return apology("Something went wrong :(")
 
         else:
-            return apology("Not enough cash")
+            return apology("You do not own these stocks")
 
     else:
         return render_template("sell.html", user_stocks=user_info)
