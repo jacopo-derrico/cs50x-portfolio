@@ -131,7 +131,16 @@ def history():
     sessionID = session["user_id"]
     transactions = db.execute("SELECT * FROM transactions WHERE user_id = ?", sessionID)
 
-    return render_template("history.html", transactions=transactions)
+    format_prices = {}
+
+    for price in transactions:
+        format_prices.update({
+                formatted: {
+                    "price": usd(price["price"])
+                }
+            })
+
+    return render_template("history.html", transactions=transactions, formatted=format_prices)
 
 
 @app.route("/login", methods=["GET", "POST"])
