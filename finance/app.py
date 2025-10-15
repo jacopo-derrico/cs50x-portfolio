@@ -235,7 +235,7 @@ def sell():
         # add amount of value to cash
         if has_stocks:
             # retrieve entries with symbol
-            all_shares = db.execute("SELECT ")
+            all_shares = db.execute("SELECT id, shares FROM wallet WHERE user_id = ?", sessionID)
             # loop to remove them and keep track of the amount removed, until amount is 0
             # if an entry goes to 0 remove from wallet
 
