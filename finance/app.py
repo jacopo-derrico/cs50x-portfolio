@@ -236,8 +236,12 @@ def sell():
         if has_stocks:
             # retrieve entries with symbol
             all_shares = db.execute("SELECT id, shares FROM wallet WHERE user_id = ? AND symbol = ?", sessionID, quote["symbol"])
+
             # loop to remove them and keep track of the amount removed, until amount is 0
-            # if an entry goes to 0 remove from wallet
+            to_remove = int(shares)
+            for share in all_shares:
+                
+                # if an entry goes to 0 remove from wallet
 
             # add sell transaction
             db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VALUES(?, ?, ?, ?, ?)", quote["symbol"], int(shares), "SELL", quote["price"], sessionID)
