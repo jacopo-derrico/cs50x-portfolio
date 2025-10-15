@@ -240,8 +240,10 @@ def sell():
             # loop to remove them and keep track of the amount removed, until amount is 0
             to_remove = int(shares)
             for share in all_shares:
-                
+                removing = int(share["shares"]) - to_remove
                 # if an entry goes to 0 remove from wallet
+                if removing <= 0:
+                    
 
             # add sell transaction
             db.execute("INSERT INTO transactions (symbol, shares, type, price, user_id) VALUES(?, ?, ?, ?, ?)", quote["symbol"], int(shares), "SELL", quote["price"], sessionID)
