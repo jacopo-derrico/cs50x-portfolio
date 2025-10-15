@@ -199,7 +199,7 @@ def quote():
 
         quote = lookup(symbol)
 
-        if quote == None or :
+        if quote == None or symbol == "":
             return apology("No such ticker found")
 
         return render_template("quote.html", quote=quote)
