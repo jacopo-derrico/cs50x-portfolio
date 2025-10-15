@@ -20,8 +20,10 @@
                     <tbody>
                         {% for transaction in transactions %}
                             <tr>
-                                <td class="{{ '' }}">
-                                    {{ transaction.type }}
+                                <td>
+                                    <span class="badge {{ 'text-bg-danger' if transaction.type == 'Sell' else 'text-bg-success' }}">
+                                        {{ transaction.type }}
+                                    </span>
                                 </td>
                                 <td>
                                     {{ transaction.symbol }}
