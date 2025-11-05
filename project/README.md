@@ -1,5 +1,5 @@
 # CookieBox - extension to check cookie usage
-#### Video Demo:  <[>
+#### Video Demo:  <https://youtu.be/W2Q8UjEk9g4>
 #### Description:
 
 ## What is it
